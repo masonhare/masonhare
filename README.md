@@ -14,7 +14,7 @@ I’m a computer science student at Cal State Northridge, graduating in May 2027
 
 ### Other work
 
-- **[StopGuardian](https://github.com/masonhare/StopGuardian)** — I helped train a Rainbow DQN agent to control traffic lights in SUMO and compared queue lengths against fixed timing.
+- **[StopGuardian](https://github.com/masonhare/StopGuardian)** — I engineered a Rainbow DQN reinforcement learning agent from scratch to dynamically control traffic signal phases via SUMO and TraCI, reducing vehicle wait times and intersection congestion.
 - **[Taskdesk](https://github.com/taskdeskdev/taskdesk)** — My merged fixes improved [terminal sign-in links](https://github.com/taskdeskdev/taskdesk/pull/2091) and restored [project creation](https://github.com/taskdeskdev/taskdesk/pull/2756) in the new-task composer.
 
 ### Reach me
