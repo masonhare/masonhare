@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=masonhare&amp;label=Visitors&amp;color=147966&amp;style=for-the-badge" height="32" alt="Profile visitors">&nbsp;&nbsp;
+  <img src="./spark-left.svg" alt=""><img src="https://komarev.com/ghpvc/?username=masonhare&amp;label=Profile%20visitors&amp;color=10766B&amp;style=flat" height="24" alt="Profile visitors"><img src="./spark-right.svg" alt="">
+</p>
+
+<p align="center">
   <a href="https://masonhare.pages.dev/"><img src="./portfolio.svg" alt="Portfolio" height="32"></a>&nbsp;&nbsp;
   <a href="https://www.linkedin.com/in/masonhare/"><img src="./linkedin.svg" alt="LinkedIn" height="32"></a>
 </p>
