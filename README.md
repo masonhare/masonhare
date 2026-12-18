@@ -27,13 +27,6 @@ A Go backend stores traffic history in SQLite. The React and TypeScript dashboar
 
 I contribute to [Taskdesk](https://github.com/taskdeskdev/taskdesk), where I work on agent reliability and the controls people use to run their tasks. One bug I investigated involved a queued repair that could restart a job after someone paused it. My fix records why the job stopped so the scheduler can distinguish a manual pause from an automatic one.
 
-#### Recent pull requests
-
-- [Keep manually paused jobs paused during automatic repairs](https://github.com/taskdeskdev/taskdesk/pull/4826)
-- [Retry interrupted model responses in the agent loop](https://github.com/taskdeskdev/taskdesk/pull/3862)
-- [Keep keyboard focus in the project name field](https://github.com/taskdeskdev/taskdesk/pull/2756)
-- [Preserve terminal sign-in links when IPv6 callbacks appear](https://github.com/taskdeskdev/taskdesk/pull/2091)
-
 ### Tools I use
 
 **Languages**
