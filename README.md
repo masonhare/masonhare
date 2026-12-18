@@ -16,16 +16,6 @@ My senior project team and I are building Sentinel to help IT teams investigate 
 
 Sentinel uses Go and SQLite to track device activity and a React and TypeScript dashboard to explore it.
 
-## Completed projects
-
-**[StopGuardian](https://github.com/masonhare/StopGuardian) · Adaptive traffic signals** · [Side-by-side demo](https://github.com/masonhare/StopGuardian#demo)
-
-I built a traffic light controller that uses vehicle and pedestrian queues to decide when to change the lights. I trained a Rainbow DQN agent in PyTorch and compared it with a fixed-time controller at the same simulated intersection in SUMO. Across the three demo runs, I recorded shorter average queues for both vehicles and pedestrians with Rainbow DQN.
-
-**[WorstBuy](https://github.com/masonhare/WorstBuy) · Online storefront** · [View screenshots](https://github.com/masonhare/WorstBuy#screenshots)
-
-I built an online store where shoppers can search the catalog, place demo orders, and track deliveries. Administrators can update product listings and inventory. I used Node.js, Express, and MySQL to handle carts, check stock at checkout, and send order confirmations.
-
 ## Open source
 
 **[Taskdesk](https://github.com/taskdeskdev/taskdesk)** · [All merged contributions](https://github.com/taskdeskdev/taskdesk/pulls?q=is%3Apr+is%3Amerged+author%3Amasonhare)
