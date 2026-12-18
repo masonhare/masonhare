@@ -56,12 +56,12 @@ I contribute to [Taskdesk](https://github.com/taskdeskdev/taskdesk), where I wor
 
 <img height="32" src="./data.svg" alt="NumPy, pandas, SUMO, TraCI, Wireshark, Npcap">
 
-### 🔥 My Stats
+### My Stats
 
 <p align="center">
   <img src="https://streak-stats.demolab.com/?user=masonhare&amp;theme=dark&amp;background=10161F&amp;ring=FFCA69&amp;fire=FFCA69&amp;currStreakLabel=62DFBF&amp;border=303B47" alt="GitHub contributions, current streak and longest streak">
 </p>
 
-### 🐍 GitHub Contribution Snake
+### GitHub Contribution Snake
 
 ![A gold snake follows my public contributions over the past year](./activity.svg)
