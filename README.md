@@ -1,4 +1,4 @@
-[![AI and Software Engineering](https://raw.githubusercontent.com/masonhare/masonhare/6dd37ac3e665443e435ab2066833c55ef72bd470/header.svg)](https://masonhare.pages.dev/)
+[![AI and Software Engineering](./starflight.svg)](https://masonhare.pages.dev/)
 
 I'm a computer science student at Cal State Northridge graduating in May 2027. I build software that helps people investigate network changes, control traffic signals, and run AI agents reliably.
 
