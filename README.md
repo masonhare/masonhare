@@ -10,13 +10,21 @@ I'm a computer science student at Cal State Northridge graduating in May 2027. I
 
 ## What I'm building
 
-**[Sentinel](https://github.com/masonhare/Sentinel)** · [Video demo](https://www.youtube.com/watch?v=sXkkG8rERyQ)
+**[Sentinel](https://github.com/masonhare/Sentinel) · Network monitoring for Windows** · [Watch the demo](https://www.youtube.com/watch?v=sXkkG8rERyQ)
 
-My senior project team and I are building a Windows app that answers a question for network administrators. *What changed since the network last looked normal?* Our Go backend and React dashboard let users compare traffic against an approved baseline, trace unusual spikes to individual devices, and export the evidence in an audit report.
+My senior project team and I are building Sentinel to help IT teams investigate unexpected network activity. If a device suddenly sends more data than usual, an IT technician can compare its traffic with its normal pattern, see which destinations it contacted, and export the evidence in an audit report.
 
-**[StopGuardian](https://github.com/masonhare/StopGuardian)** · Reinforcement learning
+Sentinel uses Go and SQLite to track device activity and a React and TypeScript dashboard to explore it.
 
-I built a Rainbow DQN agent that chooses when to change traffic lights in a SUMO simulation. When I evaluated the agent, the average queue length dropped from 97.22 to 83.83 vehicles.
+## Completed projects
+
+**[StopGuardian](https://github.com/masonhare/StopGuardian) · Adaptive traffic signals** · [Side-by-side demo](https://github.com/masonhare/StopGuardian#demo)
+
+I built a traffic light controller that uses vehicle and pedestrian queues to decide when to change the lights. I trained a Rainbow DQN agent in PyTorch and compared it with a fixed-time controller at the same simulated intersection in SUMO. Across the three demo runs, I recorded shorter average queues for both vehicles and pedestrians with Rainbow DQN.
+
+**[WorstBuy](https://github.com/masonhare/WorstBuy) · Online storefront** · [View screenshots](https://github.com/masonhare/WorstBuy#screenshots)
+
+I built an online store where shoppers can search the catalog, place demo orders, and track deliveries. Administrators can update product listings and inventory. I used Node.js, Express, and MySQL to handle carts, check stock at checkout, and send order confirmations.
 
 ## Open source
 
