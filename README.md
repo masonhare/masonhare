@@ -11,19 +11,21 @@
 
 ## Hi, I'm Mason
 
-I'm studying computer science at Cal State Northridge and graduating in May 2027. I build AI systems and full-stack applications.
+I'm a computer science student at California State University, Northridge, graduating in May 2027. I build full-stack applications and work on reinforcement learning.
+
+I trained a Rainbow DQN agent in PyTorch to decide when to change traffic lights at a simulated intersection. I ran 150 tuning trials and analyzed over 200,000 interactions. In the SUMO simulation, queues averaged 40–45 vehicles with fixed timers. With my agent, typical averages ranged from 25 vehicles to the low 30s.
 
 ### What I'm building
 
 **[Sentinel](https://github.com/masonhare/Sentinel) · Network monitoring for Windows** · [Watch the demo](https://www.youtube.com/watch?v=sXkkG8rERyQ)
 
-If a laptop suddenly uploads ten times its usual traffic, where did the data go? My senior project team and I are building Sentinel so IT teams can trace a spike back to a device, compare it with an approved baseline, and see which destinations it contacted.
+My senior project team and I are building Sentinel to help IT teams investigate unusual network activity. If a laptop suddenly uploads more data than usual, a technician can see where the traffic went and compare the spike with that laptop's own history.
 
-A Go backend stores traffic history in SQLite. The React and TypeScript dashboard lets an investigator follow a finding back to the underlying traffic and export an audit report.
+I built REST APIs in Go and a React dashboard in TypeScript so technicians can trace each finding back to traffic records in SQLite. Sentinel uses the median and 95th percentile of each device's traffic to establish its baseline. I integrated Gemini to explain flagged activity using the same evidence technicians can review and export in an audit report.
 
 ### Open source
 
-I contribute to [Taskdesk](https://github.com/taskdeskdev/taskdesk), where I work on agent reliability and the controls people use to run their tasks. One bug I investigated involved a queued repair that could restart a job after someone paused it. My fix records why the job stopped so the scheduler can distinguish a manual pause from an automatic one.
+I work on agent reliability in [Taskdesk](https://github.com/taskdeskdev/taskdesk). When a model response cut off halfway through a tool call, the agent could try to run it with incomplete instructions. [I changed the agent loop](https://github.com/taskdeskdev/taskdesk/pull/3862) to retry the response before running the tool.
 
 ### Tools I use
 
