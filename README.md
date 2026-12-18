@@ -1,4 +1,4 @@
-[![My GitHub contribution calendar turns into a spiral galaxy · AI and Full-Stack Software Engineering · Machine Learning and Backend Systems](./orbit.svg)](https://masonhare.pages.dev/)
+[![My GitHub contribution calendar turns into a spiral galaxy · AI and Full-Stack Software Engineering · Machine Learning and Backend Systems](./orbit-key.svg)](https://masonhare.pages.dev/)
 
 ## Hi, I'm Mason
 
