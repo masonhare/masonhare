@@ -1,6 +1,12 @@
-[![AI and Full-Stack Software Engineering · Machine Learning and Backend Systems](./starlight.svg)](https://masonhare.pages.dev/)
+[![A spiral galaxy of my GitHub contributions · AI and Full-Stack Software Engineering · Machine Learning and Backend Systems](./galaxy.svg)](https://masonhare.pages.dev/)
 
-I'm a computer science student at Cal State Northridge graduating in May 2027. I build software that helps people investigate network changes, control traffic signals, and run AI agents reliably.
+<p align="center"><sub>Each bright star in the spiral marks a day I contributed on GitHub. Busier days shine brighter. · December 2026 snapshot</sub></p>
+
+## Hi, I'm Mason
+
+I'm studying computer science at Cal State Northridge and graduating in May 2027. I build AI systems and full-stack applications. My favorite part is figuring out what a program should do when the information it gets is incomplete.
+
+That question came up in [Taskdesk](https://github.com/taskdeskdev/taskdesk) when a model response cut off halfway through a tool call. The agent had received enough text to start acting, but the rest of the instructions were missing. I [changed the agent loop](https://github.com/taskdeskdev/taskdesk/pull/3862) to retry the interrupted response before running the tool.
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-FFCA69?style=for-the-badge&logo=googlechrome&logoColor=151921)](https://masonhare.pages.dev/) [![LinkedIn](https://img.shields.io/badge/LinkedIn-1266B3?style=for-the-badge)](https://www.linkedin.com/in/masonhare/)
 
@@ -8,21 +14,26 @@ I'm a computer science student at Cal State Northridge graduating in May 2027. I
   <img src="https://komarev.com/ghpvc/?username=masonhare&amp;label=Visitors&amp;color=16766b&amp;style=flat" alt="Profile views">
 </p>
 
-## What I'm building
+### What I'm building
 
 **[Sentinel](https://github.com/masonhare/Sentinel) · Network monitoring for Windows** · [Watch the demo](https://www.youtube.com/watch?v=sXkkG8rERyQ)
 
-My senior project team and I are building Sentinel to help IT teams investigate unexpected network activity. If a device suddenly sends more data than usual, an IT technician can compare its traffic with its normal pattern, see which destinations it contacted, and export the evidence in an audit report.
+If a laptop suddenly uploads ten times its usual traffic, where did the data go? My senior project team and I are building Sentinel so IT teams can trace a spike back to a device, compare it with an approved baseline, and see which destinations it contacted.
 
-Sentinel uses Go and SQLite to track device activity and a React and TypeScript dashboard to explore it.
+A Go backend stores traffic history in SQLite. The React and TypeScript dashboard lets an investigator follow a finding back to the underlying traffic and export an audit report.
 
-## Open source
+### Open source
 
-**[Taskdesk](https://github.com/taskdeskdev/taskdesk)** · [All merged contributions](https://github.com/taskdeskdev/taskdesk/pulls?q=is%3Apr+is%3Amerged+author%3Amasonhare)
+I contribute to [Taskdesk](https://github.com/taskdeskdev/taskdesk), where I work on agent reliability and the controls people use to run their tasks. One bug I investigated involved a queued repair that could restart a job after someone paused it. My fix records why the job stopped so the scheduler can distinguish a manual pause from an automatic one.
 
-My [agent loop fix](https://github.com/taskdeskdev/taskdesk/pull/3862) makes Taskdesk retry interrupted model responses before it can execute incomplete tool calls. I also fixed [IPv6 sign-in links](https://github.com/taskdeskdev/taskdesk/pull/2091) and [keyboard focus during project creation](https://github.com/taskdeskdev/taskdesk/pull/2756).
+#### Recent pull requests
 
-## Tools I use
+- [Keep manually paused jobs paused during automatic repairs](https://github.com/taskdeskdev/taskdesk/pull/4826)
+- [Retry interrupted model responses in the agent loop](https://github.com/taskdeskdev/taskdesk/pull/3862)
+- [Keep keyboard focus in the project name field](https://github.com/taskdeskdev/taskdesk/pull/2756)
+- [Preserve terminal sign-in links when IPv6 callbacks appear](https://github.com/taskdeskdev/taskdesk/pull/2091)
+
+### Tools I use
 
 **Languages**
 
@@ -44,12 +55,12 @@ My [agent loop fix](https://github.com/taskdeskdev/taskdesk/pull/3862) makes Tas
 
 <img height="32" src="./data.svg" alt="NumPy, pandas, SUMO, TraCI, Wireshark, Npcap">
 
-## 🔥 My Stats
+### 🔥 My Stats
 
 <p align="center">
   <img src="https://streak-stats.demolab.com/?user=masonhare&amp;theme=dark&amp;background=10161F&amp;ring=FFCA69&amp;fire=FFCA69&amp;currStreakLabel=62DFBF&amp;border=303B47" alt="GitHub contributions, current streak and longest streak">
 </p>
 
-## 🐍 GitHub Contribution Snake
+### 🐍 GitHub Contribution Snake
 
 ![A gold snake follows my public contributions over the past year](./activity.svg)
