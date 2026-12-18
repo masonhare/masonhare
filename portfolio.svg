@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="38" viewBox="0 0 144 38">
+<title>Portfolio</title>
+<defs><linearGradient id="sky"><stop stop-color="#ffcf74" stop-opacity=".15"/><stop offset="1" stop-color="#ffcf74" stop-opacity=".02"/></linearGradient></defs>
+<rect x=".5" y=".5" width="143" height="37" rx="8" fill="#091324"/>
+<rect x=".5" y=".5" width="143" height="37" rx="8" stroke="#ffcf74" stroke-opacity=".55" fill="url(#sky)"/>
+<g transform="translate(21 19)" color="#ffcf74" fill="none" stroke="currentColor" stroke-width="1.5"><circle r="8.5"/><ellipse rx="3.8" ry="8.5"/><path d="M-8 0H8"/></g>
+<text x="39" y="24.3" font-family="Arial,sans-serif" font-weight="bold" font-size="15" fill="#f1f6ff">Portfolio</text>
+<path d="M117 24l10-10m-9 0h9v9" fill="none" stroke="#ffcf74" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

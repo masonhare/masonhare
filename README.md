@@ -1,3 +1,9 @@
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=masonhare&amp;label=Visitors&amp;color=147966&amp;style=for-the-badge" height="32" alt="Profile visitors">&nbsp;&nbsp;
+  <a href="https://masonhare.pages.dev/"><img src="./portfolio.svg" alt="Portfolio" height="32"></a>&nbsp;&nbsp;
+  <a href="https://www.linkedin.com/in/masonhare/"><img src="./linkedin.svg" alt="LinkedIn" height="32"></a>
+</p>
+
 [![My GitHub contribution calendar turns into a spiral galaxy · AI and Full-Stack Software Engineering · Machine Learning and Backend Systems](./orbit-key.svg)](https://masonhare.pages.dev/)
 
 ## Hi, I'm Mason
@@ -5,12 +11,6 @@
 I'm studying computer science at Cal State Northridge and graduating in May 2027. I build AI systems and full-stack applications. My favorite part is figuring out what a program should do when the information it gets is incomplete.
 
 That question came up in [Taskdesk](https://github.com/taskdeskdev/taskdesk) when a model response cut off halfway through a tool call. The agent had received enough text to start acting, but the rest of the instructions were missing. I [changed the agent loop](https://github.com/taskdeskdev/taskdesk/pull/3862) to retry the interrupted response before running the tool.
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-FFCA69?style=for-the-badge&logo=googlechrome&logoColor=151921)](https://masonhare.pages.dev/) [![LinkedIn](https://img.shields.io/badge/LinkedIn-1266B3?style=for-the-badge)](https://www.linkedin.com/in/masonhare/)
-
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=masonhare&amp;label=Visitors&amp;color=16766b&amp;style=flat" alt="Profile views">
-</p>
 
 ### What I'm building
 

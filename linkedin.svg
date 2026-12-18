@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="38" viewBox="0 0 144 38">
+<title>LinkedIn</title>
+<defs><linearGradient id="sky"><stop stop-color="#72caff" stop-opacity=".15"/><stop offset="1" stop-color="#72caff" stop-opacity=".02"/></linearGradient></defs>
+<rect x=".5" y=".5" width="143" height="37" rx="8" fill="#091324"/>
+<rect x=".5" y=".5" width="143" height="37" rx="8" stroke="#72caff" stroke-opacity=".55" fill="url(#sky)"/>
+<g transform="translate(21 19)" color="#72caff" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="currentColor" stroke="none"/><path stroke="#0b172b" stroke-width="2.4" d="M-4.7 -1.5v7M-1 -1.5v7M-1 1.6C-1 -1.8 4.7 -2.5 4.7 1.3V5.5"/><circle cx="-4.7" cy="-4.6" r="1.35" stroke="none" fill="#0b172b"/></g>
+<text x="39" y="24.3" font-family="Arial,sans-serif" font-weight="bold" font-size="15" fill="#f1f6ff">LinkedIn</text>
+<path d="M117 24l10-10m-9 0h9v9" fill="none" stroke="#72caff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
