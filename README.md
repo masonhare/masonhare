@@ -1,4 +1,4 @@
-[![AI and Software Engineering](./starflight.svg)](https://masonhare.pages.dev/)
+[![AI and Full-Stack Software Engineering · Machine Learning and Backend Systems](./starlight.svg)](https://masonhare.pages.dev/)
 
 I'm a computer science student at Cal State Northridge graduating in May 2027. I build software that helps people investigate network changes, control traffic signals, and run AI agents reliably.
 
