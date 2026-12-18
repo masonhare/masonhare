@@ -1,11 +1,10 @@
-[![Mason Hare — AI agent reliability, reinforcement learning and full-stack development](./header.svg)](https://masonhare.pages.dev/)
+[![AI and Software Engineering](./header.svg?v=2)](https://masonhare.pages.dev/)
 
 I'm a computer science student at Cal State Northridge graduating in May 2027. I build software that helps people investigate network changes, control traffic signals, and run AI agents reliably.
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-FFCA69?style=for-the-badge&logo=googlechrome&logoColor=151921)](https://masonhare.pages.dev/) [![LinkedIn](https://img.shields.io/badge/LinkedIn-1266B3?style=for-the-badge)](https://www.linkedin.com/in/masonhare/)
 
 <p align="center">
-  <img src="./typing.svg" alt="Building Sentinel, training traffic agents and contributing to Taskdesk"><br>
   <img src="https://komarev.com/ghpvc/?username=masonhare&amp;label=Visitors&amp;color=16766b&amp;style=flat" alt="Profile views">
 </p>
 
