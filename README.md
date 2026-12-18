@@ -16,7 +16,7 @@ My senior project team and I are building a Windows app that answers a question 
 
 **[StopGuardian](https://github.com/masonhare/StopGuardian)** · Reinforcement learning
 
-I built a Rainbow DQN agent that chooses when to change traffic lights in a SUMO simulation. In our evaluation, the average queue dropped from 97.22 to 83.83 vehicles.
+I built a Rainbow DQN agent that chooses when to change traffic lights in a SUMO simulation. When I evaluated the agent, the average queue length dropped from 97.22 to 83.83 vehicles.
 
 ## Open source
 
