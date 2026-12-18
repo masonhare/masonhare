@@ -1,22 +1,29 @@
-### Hi, I’m Mason
+[![Mason Hare — AI agent reliability, reinforcement learning and full-stack development](./header.svg)](https://masonhare.pages.dev/)
 
-I’m a computer science student at Cal State Northridge, graduating in May 2027. I build AI and full-stack software, from traffic signal controllers to tools for investigating network changes.
+I'm a computer science student at Cal State Northridge graduating in May 2027. I build software that helps people investigate network changes, control traffic signals, and run AI agents reliably.
 
-### What I’m building now
+[![Portfolio](https://img.shields.io/badge/Portfolio-FFCA69?style=for-the-badge&logo=googlechrome&logoColor=151921)](https://masonhare.pages.dev/) [![LinkedIn](https://img.shields.io/badge/LinkedIn-1266B3?style=for-the-badge)](https://www.linkedin.com/in/masonhare/) [![Merged pull requests](https://img.shields.io/badge/Merged_PRs-166354?style=for-the-badge&logo=github&logoColor=white)](https://github.com/pulls?q=is%3Apr+is%3Amerged+author%3Amasonhare)
 
-**[Sentinel](https://github.com/masonhare/Sentinel)** is a Windows app my senior project team and I are building to help people see what changed on their network since it last looked normal.
+## What I'm building
 
-- Discover devices and review their traffic history in a React dashboard backed by Go.
-- Compare current activity with an approved baseline to spot new devices and unusual traffic spikes.
-- Trace a finding back to the traffic that triggered it and export an audit report.
+**[Sentinel](https://github.com/masonhare/Sentinel)** · [Video demo](https://www.youtube.com/watch?v=sXkkG8rERyQ)
 
-[Repository](https://github.com/masonhare/Sentinel) · [Video demo](https://www.youtube.com/watch?v=sXkkG8rERyQ)
+My senior project team and I are building a Windows app that answers a question for network administrators. *What changed since the network last looked normal?* Our Go backend and React dashboard let users compare traffic against an approved baseline, trace unusual spikes to individual devices, and export the evidence in an audit report.
 
-### Other work
+**[StopGuardian](https://github.com/masonhare/StopGuardian)** · Reinforcement learning
 
-- **[StopGuardian](https://github.com/masonhare/StopGuardian)** — I engineered a Rainbow DQN reinforcement learning agent from scratch to dynamically control traffic signal phases via SUMO and TraCI, reducing vehicle wait times and intersection congestion.
-- **[Taskdesk](https://github.com/taskdeskdev/taskdesk)** — My merged fixes improved [terminal sign-in links](https://github.com/taskdeskdev/taskdesk/pull/2091) and restored [project creation](https://github.com/taskdeskdev/taskdesk/pull/2756) in the new-task composer.
+I built a Rainbow DQN agent that chooses when to change traffic lights in a SUMO simulation. In our evaluation, the average queue dropped from 97.22 to 83.83 vehicles.
 
-### Reach me
+## Open source
 
-Connect with me on [LinkedIn](https://www.linkedin.com/in/masonhare/) or explore my [portfolio](https://masonhare.github.io/).
+**[Taskdesk](https://github.com/taskdeskdev/taskdesk)** · [All merged contributions](https://github.com/taskdeskdev/taskdesk/pulls?q=is%3Apr+is%3Amerged+author%3Amasonhare)
+
+My [agent loop fix](https://github.com/taskdeskdev/taskdesk/pull/3862) makes Taskdesk retry interrupted model responses before it can execute incomplete tool calls. I also fixed [IPv6 sign-in links](https://github.com/taskdeskdev/taskdesk/pull/2091) and [keyboard focus during project creation](https://github.com/taskdeskdev/taskdesk/pull/2756).
+
+## Tools I use
+
+![Python, PyTorch, Go, TypeScript, React, Node.js, Electron, SQLite, Docker, Git, Linux and AWS](https://skillicons.dev/icons?i=python,pytorch,go,ts,react,nodejs,electron,sqlite,docker,git,linux,aws&perline=12)
+
+## GitHub activity
+
+![A gold snake follows my public contributions over the past year](./activity.svg)
