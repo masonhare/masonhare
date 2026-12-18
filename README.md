@@ -1,4 +1,4 @@
-[![AI and Software Engineering](./header.svg?v=2)](https://masonhare.pages.dev/)
+[![AI and Software Engineering](./header.svg?v=3)](https://masonhare.pages.dev/)
 
 I'm a computer science student at Cal State Northridge graduating in May 2027. I build software that helps people investigate network changes, control traffic signals, and run AI agents reliably.
 
@@ -26,7 +26,25 @@ My [agent loop fix](https://github.com/taskdeskdev/taskdesk/pull/3862) makes Tas
 
 ## Tools I use
 
-![Python, PyTorch, Go, TypeScript, React, Node.js, Electron, SQLite, Docker, Git, Linux and AWS](https://skillicons.dev/icons?i=python,pytorch,go,ts,react,nodejs,electron,sqlite,docker,git,linux,aws&perline=12)
+**Languages**
+
+<img height="32" src="https://skillicons.dev/icons?i=python,go,ts,js,java,c,cpp,php,html,css" alt="Python, Go, TypeScript, JavaScript, Java, C, C++, PHP, HTML, CSS" title="Python, Go, TypeScript, JavaScript, Java, C, C++, PHP, HTML, CSS"> <img height="32" src="./languages.svg" alt="SQL">
+
+**AI & machine learning**
+
+<img height="32" src="https://skillicons.dev/icons?i=pytorch,tensorflow,opencv" alt="PyTorch, TensorFlow, OpenCV" title="PyTorch, TensorFlow, OpenCV"> <img height="32" src="./ml.svg" alt="Keras, Gymnasium, Optuna, Ray Tune, TensorBoard, Gemini API">
+
+**Web & databases**
+
+<img height="32" src="https://skillicons.dev/icons?i=react,electron,nodejs,express,sqlite,mysql,sequelize" alt="React, Electron, Node.js, Express.js, SQLite, MySQL, Sequelize" title="React, Electron, Node.js, Express.js, SQLite, MySQL, Sequelize"> <img height="32" src="./web.svg" alt="EJS, REST APIs">
+
+**Infrastructure**
+
+<img height="32" src="https://skillicons.dev/icons?i=linux,git,github,docker,aws,nginx" alt="Linux, Git, GitHub, Docker, AWS, NGINX" title="Linux, Git, GitHub, Docker, AWS, NGINX">
+
+**Data, simulation & networking**
+
+<img height="32" src="./data.svg" alt="NumPy, pandas, SUMO, TraCI, Wireshark, Npcap">
 
 ## 🔥 My Stats
 
