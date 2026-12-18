@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./spark-left.svg" alt=""><img src="https://komarev.com/ghpvc/?username=masonhare&amp;label=Profile%20visitors&amp;color=10766B&amp;style=flat" height="24" alt="Profile visitors"><img src="./spark-right.svg" alt="">
+  <img src="https://komarev.com/ghpvc/?username=masonhare&amp;label=Visitors&amp;color=087E85&amp;style=for-the-badge" alt="Visitors">
 </p>
 
 <p align="center">
@@ -7,7 +7,7 @@
   <a href="https://www.linkedin.com/in/masonhare/"><img src="./linkedin.svg" alt="LinkedIn" height="32"></a>
 </p>
 
-[![My GitHub contribution calendar turns into a spiral galaxy · AI and Full-Stack Software Engineering · Machine Learning and Backend Systems](./orbit-key.svg)](https://masonhare.pages.dev/)
+[![My GitHub contribution calendar turns into a spiral galaxy · AI and Full-Stack Software Engineering · Machine Learning and Backend Systems](./orbit-glow.svg)](https://raw.githubusercontent.com/masonhare/masonhare/main/explore.svg "Open the galaxy to hover or tap a day")
 
 ## Hi, I'm Mason
 
