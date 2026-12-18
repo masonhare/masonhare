@@ -7,7 +7,7 @@
   <a href="https://www.linkedin.com/in/masonhare/"><img src="./linkedin.svg" alt="LinkedIn" height="32"></a>
 </p>
 
-[![My GitHub contribution calendar turns into a spiral galaxy · AI and Full-Stack Software Engineering · Machine Learning and Backend Systems](./vortex.svg)](https://raw.githubusercontent.com/masonhare/masonhare/main/starmap.svg "Open the galaxy to hover or tap a day")
+[![My GitHub contribution calendar turns into a spiral galaxy · AI and Full-Stack Software Engineering · Machine Learning and Backend Systems](./vortex.svg)](https://raw.githubusercontent.com/masonhare/masonhare/main/starmap.svg?v=2 "Open the galaxy to hover or tap a day")
 
 ## Hi, I'm Mason
 
