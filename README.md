@@ -11,9 +11,7 @@
 
 ## Hi, I'm Mason
 
-I'm studying computer science at Cal State Northridge and graduating in May 2027. I build AI systems and full-stack applications. My favorite part is figuring out what a program should do when the information it gets is incomplete.
-
-That question came up in [Taskdesk](https://github.com/taskdeskdev/taskdesk) when a model response cut off halfway through a tool call. The agent had received enough text to start acting, but the rest of the instructions were missing. I [changed the agent loop](https://github.com/taskdeskdev/taskdesk/pull/3862) to retry the interrupted response before running the tool.
+I'm studying computer science at Cal State Northridge and graduating in May 2027. I build AI systems and full-stack applications.
 
 ### What I'm building
 
