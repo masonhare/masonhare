@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="44" viewBox="0 0 510 44">
+<title>Sentinel, StopGuardian and Taskdesk</title>
+<style>
+text{font:600 19px monospace;fill:#55d8bd}
+@media(prefers-color-scheme:light){text{fill:#087465}}
+@keyframes type{0%,33%,100%{width:0}12%,27%{width:var(--w)}}
+rect{width:0;animation:type 18s infinite}
+.static{display:none}
+@media(prefers-reduced-motion:reduce){.static{display:inline}.typing{display:none}}
+</style>
+<text x="255" y="29" text-anchor="middle" class="static">Sentinel · StopGuardian · Taskdesk</text>
+<g class="typing" transform="translate(45 0)"><clipPath id="l0"><rect height="44" style="--w:420px;animation-delay:-2s;animation-timing-function:steps(35)"/></clipPath><text y="29" textLength="420" lengthAdjust="spacingAndGlyphs" clip-path="url(#l0)">Building Sentinel with Go and React</text></g>
+<g class="typing" transform="translate(51 0)"><clipPath id="l1"><rect height="44" style="--w:408px;animation-delay:4s;animation-timing-function:steps(34)"/></clipPath><text y="29" textLength="408" lengthAdjust="spacingAndGlyphs" clip-path="url(#l1)">Training traffic agents in PyTorch</text></g>
+<g class="typing" transform="translate(111 0)"><clipPath id="l2"><rect height="44" style="--w:288px;animation-delay:10s;animation-timing-function:steps(24)"/></clipPath><text y="29" textLength="288" lengthAdjust="spacingAndGlyphs" clip-path="url(#l2)">Contributing to Taskdesk</text></g>
+</svg>
