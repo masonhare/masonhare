@@ -1,7 +1,5 @@
 [![A spiral galaxy of my GitHub contributions · AI and Full-Stack Software Engineering · Machine Learning and Backend Systems](./galaxy.svg)](https://masonhare.pages.dev/)
 
-<p align="center"><sub>Each bright star in the spiral marks a day I contributed on GitHub. Busier days shine brighter. · December 2026 snapshot</sub></p>
-
 ## Hi, I'm Mason
 
 I'm studying computer science at Cal State Northridge and graduating in May 2027. I build AI systems and full-stack applications. My favorite part is figuring out what a program should do when the information it gets is incomplete.
