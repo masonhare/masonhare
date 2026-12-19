@@ -25,7 +25,7 @@ I built REST APIs in Go and a React dashboard in TypeScript so technicians can t
 
 ### Open source
 
-I work on agent reliability in [Taskdesk](https://github.com/taskdeskdev/taskdesk). When a model response cut off halfway through a tool call, the agent could try to run it with incomplete instructions. [I changed the agent loop](https://github.com/taskdeskdev/taskdesk/pull/3862) to retry the response before running the tool.
+I work on agent reliability in [Dreamshift](https://github.com/dreamshiftdev/dreamshift). When a model response cut off halfway through a tool call, the agent could try to run it with incomplete instructions. [I changed the agent loop](https://github.com/dreamshiftdev/dreamshift/pull/3862) to retry the response before running the tool.
 
 ### Tools I use
 
