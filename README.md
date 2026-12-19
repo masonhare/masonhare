@@ -17,7 +17,7 @@ I trained a Rainbow DQN agent in PyTorch to decide when to change traffic lights
 
 ### What I'm building
 
-**[Sentinel](https://github.com/masonhare/Sentinel) · Network monitoring for Windows** · [Watch the demo](https://www.youtube.com/watch?v=sXkkG8rERyQ)
+**Sentinel · Network monitoring for Windows** · [Watch the demo](https://www.youtube.com/watch?v=sXkkG8rERyQ)
 
 My senior project team and I are building Sentinel to help IT teams investigate unusual network activity. If a laptop suddenly uploads more data than usual, a technician can see where the traffic went and compare the spike with that laptop's own history.
 
