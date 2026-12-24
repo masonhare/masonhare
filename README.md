@@ -61,4 +61,4 @@ I also [updated the agent loop](https://github.com/dreamshiftdev/dreamshift/pull
 
 ### GitHub Contribution Snake
 
-![A gold snake follows my public contributions over the past year](./activity.svg)
+![Three snakes follow my GitHub contributions this calendar year](./activity.svg)
