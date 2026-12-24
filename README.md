@@ -25,7 +25,7 @@ I built REST APIs in Go and a React dashboard in TypeScript so technicians can t
 
 ### Open source
 
-I contributed [four merged fixes](https://github.com/dreamshiftdev/dreamshift/pulls?q=is%3Apr+is%3Amerged+author%3Amasonhare) to [Dreamshift](https://github.com/dreamshiftdev/dreamshift), a self-hosted AI assistant.
+I contributed [multiple merged fixes](https://github.com/dreamshiftdev/dreamshift/pulls?q=is%3Apr+is%3Amerged+author%3Amasonhare) to [Dreamshift](https://github.com/dreamshiftdev/dreamshift), a self-hosted AI assistant.
 
 I [changed the scheduler](https://github.com/dreamshiftdev/dreamshift/pull/4826) so a queued repair can’t restart a job someone paused manually. Jobs paused automatically after repeated failures can still recover.
 
