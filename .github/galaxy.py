@@ -194,6 +194,24 @@ def nebula(defs, parent, cal, atlas=False):
     add(nucleus, 'ellipse', rx=10, ry=5, fill='#fffef3')
 
 
+def background(group):
+    """Drifting, distant clusters without image requests or embedded bitmaps."""
+    rng = random.Random(197)
+    for i in range(18):
+        x = rng.choice((155, 760)) + rng.randint(-120, 120)
+        y = rng.randint(-10, 170)
+        add(group, 'ellipse', cx=x, cy=y, rx=rng.randint(70, 180), ry=rng.randint(33, 74),
+            fill='url(#violet)' if i%2 else 'url(#mist)', opacity='.115')
+    for width, opacity in [(.45, .55), (.82, .8)]:
+        dust = []
+        for i in range(440):
+            y = rng.uniform(-18, 169)
+            x = rng.gauss(819-y*.73, 57) if i%2 else rng.uniform(0, 960)
+            dust.append(f'M{x:.1f} {y:.1f}h.01')
+        add(group, 'path', d=''.join(dust), fill='none', stroke='#9fbefc',
+            stroke_width=width, stroke_linecap='round', opacity=opacity)
+
+
 def configure(v, a, cal):
     # Keep the existing starfield, meteors, keyboard animation and chart.
     # The galaxy itself uses identical geometry in the banner and atlas.
@@ -205,5 +223,6 @@ def configure(v, a, cal):
     a[1][0].text += style
     cloud = v[2][4]
     nebula(v[1], cloud, cal)
+    background(v[2][1][0])
     atlas_cloud = a[2][7]
     nebula(a[1], atlas_cloud, cal, atlas=True)

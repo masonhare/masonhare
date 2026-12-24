@@ -26,6 +26,7 @@ class CalendarTest(unittest.TestCase):
                 self.assertEqual(len({y for x, y in coords}), 7)
             for blob in render(cal).values():
                 root = ET.fromstring(blob)
+                self.assertIsNone(root.find('.//{*}image'), 'Hosted SVGs must be self-contained vectors')
                 self.assertEqual(len(root.findall('.//*[@data-date]')), len(cal.days))
 
     def test_january_and_december(self):
