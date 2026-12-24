@@ -1,4 +1,4 @@
-"""Build the three profile graphics from one public GitHub year calendar."""
+"""Build the profile graphics from GitHub's public contribution calendars."""
 
 import json
 import math
@@ -11,6 +11,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from galaxy import add, configure, frames, layout, star as draw_star
+from streak import streak_card
 
 ART = Path(__file__).parent / 'art'
 SVG = 'http://www.w3.org/2000/svg'
@@ -35,6 +36,7 @@ def fetch(year):
     query = """
     query($from: DateTime!, $to: DateTime!) {
       user(login: "masonhare") {
+        createdAt
         contributionsCollection(from: $from, to: $to) {
           contributionCalendar {
             totalContributions
@@ -53,13 +55,14 @@ def fetch(year):
         result = json.load(response)
     if result.get('errors'):
         raise RuntimeError(result['errors'][0]['message'])
-    calendar = result['data']['user']['contributionsCollection']['contributionCalendar']
+    user = result['data']['user']
+    calendar = user['contributionsCollection']['contributionCalendar']
     days = [Day(date.fromisoformat(d['date']), d['contributionCount'],
                 LEVELS.index(d['contributionLevel']))
             for w in calendar['weeks'] for d in w['contributionDays']]
     if sum(d.count for d in days) != calendar['totalContributions']:
         raise ValueError('Daily counts disagree with GitHub total')
-    return days
+    return date.fromisoformat(user['createdAt'][:10]), Calendar(year, days)
 
 
 class Calendar:
@@ -420,9 +423,17 @@ def render(cal):
     return result
 
 
-if __name__ == '__main__':
-    year = date.today().year  # Actions uses the profile's Pacific time zone.
-    calendar = Calendar(year, fetch(year))
+def profile(today):
+    joined, calendar = fetch(today.year)
+    history = [fetch(y)[1] for y in range(joined.year, today.year)]
+    history.append(calendar)
     print(calendar.headline, calendar.active, 'active days,', calendar.weeks, 'weeks')
-    for filename, content in render(calendar).items():
+    images = render(calendar)
+    images['streak.svg'] = streak_card(history, joined, today)
+    return images
+
+
+if __name__ == '__main__':
+    # Actions uses the profile's Pacific time zone.
+    for filename, content in profile(date.today()).items():
         Path(filename).write_bytes(content)

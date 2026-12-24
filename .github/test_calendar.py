@@ -1,10 +1,14 @@
 import math
 import unittest
 from datetime import date, timedelta
+from pathlib import Path
+from unittest.mock import patch
 from xml.etree import ElementTree as ET
 
 from galaxy import CENTER, layout
-from render import Calendar, Day, SERPENTS, galaxies, render, route, track
+from link_graphics import update
+from render import Calendar, Day, SERPENTS, galaxies, profile, render, route, track
+from streak import stats
 
 
 def sample(year, every=7):
@@ -12,6 +16,41 @@ def sample(year, every=7):
     days = (date(year + 1, 1, 1) - first).days
     return [Day(first + timedelta(days=i), int(i % every == 0), int(i % every == 0))
             for i in range(days)]
+
+
+def calendar_with(year, counts):
+    return Calendar(year, [Day(d.date, counts.get(d.date, 0), int(d.date in counts))
+                           for d in sample(year)])
+
+
+class StreakTest(unittest.TestCase):
+    def test_grace_day_and_break(self):
+        first = date(2024, 2, 28)
+        cal = calendar_with(2024, {first: 3, date(2024, 2, 29): 10})
+        self.assertEqual(stats([cal], date(2024, 3, 1))[1][0], 2)
+        total, current, longest = stats([cal], date(2024, 3, 2))
+        self.assertEqual((total, current[0], longest[0]), (13, 0, 2))
+        self.assertEqual(stats([calendar_with(2024, {})], first), (0, (0, None), (0, None)))
+
+    def test_profile_shares_the_current_year_and_counts_across_january(self):
+        joined, today = date(2025, 12, 31), date(2026, 1, 1)
+        old = calendar_with(2025, {joined: 4})
+        new = calendar_with(2026, {today: 7})
+        with patch('render.fetch', side_effect=[(joined, new), (joined, old)]) as fetch, \
+                patch('render.render', return_value={}) as graphics:
+            card = ET.fromstring(profile(today)['streak.svg'])
+            graphics.assert_called_once_with(new)
+            self.assertEqual([c.args[0] for c in fetch.call_args_list], [2026, 2025])
+        fields = [el.text for el in card.findall('.//{*}text')]
+        self.assertEqual(fields[:3], ['11', '2', '2'])
+        self.assertIn('Dec 31, 2025 – Jan 1', fields)
+
+    def test_all_graphics_are_pinned_together_on_repeat_refreshes(self):
+        readme = (Path(__file__).resolve().parents[1] / 'README.md').read_text(encoding='utf-8')
+        updated = update(update(readme, 'a'*40), 'b'*40)
+        self.assertNotIn('streak-stats.demolab.com', updated)
+        for name in ('activity', 'vortex', 'atlas', 'streak'):
+            self.assertIn('b'*40 + '/' + name + '.svg', updated)
 
 
 class CalendarTest(unittest.TestCase):

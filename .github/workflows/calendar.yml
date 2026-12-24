@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '2-57/5 * * * *'
+    - cron: '2,7,12,17,22,27,32,37,42,47,52,57 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -30,7 +30,7 @@ jobs:
         run: python3 .github/render.py
       - name: Publish changed graphics together
         run: |
-          git add -- activity.svg atlas.svg vortex.svg
+          git add -- activity.svg atlas.svg vortex.svg streak.svg
           if git diff --cached --quiet; then
             echo "Calendar already up to date."
             exit 0

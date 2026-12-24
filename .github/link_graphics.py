@@ -16,6 +16,12 @@ def update(text, sha):
         text, changes = re.subn(pattern, BASE + sha + '/' + name, text)
         if changes != 1:
             raise ValueError(f'Expected one README link for {name}')
+    # Replace the external stats URL on first publish, then pin each new
+    # card alongside the other graphics without breaking its centered layout.
+    pattern = r'(?<=<img src=")[^"]+(?=" alt="GitHub contributions, current streak and longest streak")'
+    text, changes = re.subn(pattern, BASE + sha + '/streak.svg', text)
+    if changes != 1:
+        raise ValueError('Expected one streak card in README')
     return text
 
 
