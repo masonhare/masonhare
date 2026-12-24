@@ -77,6 +77,17 @@ class CalendarTest(unittest.TestCase):
         self.assertEqual(build(57), build(57))
         self.assertNotEqual(build(5)[0], build(57)[0])
 
+    def test_original_galaxy_core_and_ring_layers(self):
+        banner, atlas = galaxies(Calendar(2026, sample(2026)))
+        for image, radii in ((banner, ['99', '32']), (atlas, ['98', '38'])):
+            sun = image.find(".//*[@id='sun']")
+            self.assertEqual(sun[2].get('stop-color'), '#ffbd68' if image is banner else '#ffbe6c')
+            self.assertEqual([node.get('r') for node in image.findall(".//*[@fill='url(#sun)']")][-2:], radii)
+        disk = banner.find(".//*[@class='lean']")
+        rings = [g for g in disk if g.get('stroke-linecap') == 'round']
+        self.assertEqual(len(rings), 10)
+        self.assertEqual(sum(path.get('d').count('M') for ring in rings for path in ring), 23000)
+
     def test_reject_incomplete_or_repeated_dates(self):
         days = sample(2026)
         for bad in (days[1:], days[:-1] + days[:1]):

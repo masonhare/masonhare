@@ -5,21 +5,30 @@ import random
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 
-STARS = ['#55ffcb', '#6acbff', '#ffc560']
-CENTER = (586, 137)
-ATLAS = (586, 159)
-TILT = math.radians(-12)
-ARMS = 3
+STARS = ['#70f5ce', '#73caff', '#ffd273']
+CENTER = (590, 137)
+ATLAS = (583, 159)
+ARMS = 2
+
+
+def spiral(radius, arm):
+    # Match the two original dust arms, including their wider outer turns.
+    return math.pi * arm + 5 * math.log1p(radius / 92.5)
+
+
+def plane(t, atlas=False):
+    if atlas:
+        return math.radians(-14), .5
+    # Same precession as the original 16-second CSS lean animation.
+    tilt = -12.609 - 8.01 * math.sin((t - 8.12) * .063)
+    compression = .425 - .115 * math.sin((t + .63) * math.tau / 66)
+    return math.radians(tilt), compression
 
 
 def add(parent, tag, **attrs):
     el = ET.SubElement(parent, tag, {k.replace('_', '-'): str(v) for k, v in attrs.items()})
     el.tail = '\n'
     return el
-
-
-def spiral(radius, arm):
-    return math.tau * arm / ARMS + 2.52 * math.log(radius / 217) + .15
 
 
 @dataclass(frozen=True)
@@ -29,20 +38,20 @@ class Orbit:
 
     @property
     def speed(self):
-        return .018 + .015 * (1 - self.radius / 250)
+        return .062 / math.sqrt(1 + (self.radius / 119)**2)
 
     def project(self, t=60, atlas=False):
         a = self.angle + (t - 60) * self.speed
         depth = math.sin(a)
         x = self.radius * math.cos(a)
-        y = self.radius * depth * (.5 if atlas else .442)
+        tilt, compression = plane(t, atlas)
+        y = self.radius * depth * compression
         cx, cy = ATLAS if atlas else CENTER
-        return (round(cx + x*math.cos(TILT) - y*math.sin(TILT), 2),
-                round(cy + x*math.sin(TILT) + y*math.cos(TILT), 2), depth)
+        return (round(cx + x*math.cos(tilt) - y*math.sin(tilt), 2),
+                round(cy + x*math.sin(tilt) + y*math.cos(tilt), 2), depth)
 
-    def separation(self, other):
-        # Bound the closest approach across the visible orbit. The tilt is
-        # a rotation, so only the disk's foreshortening can shrink the gap.
+    def spacing_score(self, other):
+        # Approximate spacing for candidate selection at the mean inclination.
         delta = abs(math.remainder(self.angle - other.angle, math.tau))
         delta = max(0, delta - 20 * abs(self.speed - other.speed))
         return math.hypot(self.radius - other.radius,
@@ -54,21 +63,30 @@ def layout(n):
     rng = random.Random(821)
     orbits = []
     for i in range(n):
-        gap = min(24, 127 / math.sqrt(i+1))
+        gap = min(21, 116 / math.sqrt(i+1))
         best = -1
         for k in range(40):
-            r = math.sqrt(rng.uniform(52**2, 239**2))
+            r = math.sqrt(rng.uniform(74**2, 221**2))
             angle = spiral(r, i % ARMS) + rng.gauss(0, .065 + .025*k)
             candidate = Orbit(r, angle)
-            space = min((candidate.separation(p) for p in orbits), default=100)
+            space = min((candidate.spacing_score(p) for p in orbits), default=100)
             if space > best:
                 best, chosen = space, candidate
             if space >= gap:
                 break
         orbits.append(chosen)
-    # Keep bright cores separated even in a fully populated leap year.
-    return [(p, min((p.separation(q) for q in orbits if q is not p), default=100))
-            for p in orbits]
+    # Measure spacing at the actual projected keyframes and in the interactive atlas.
+    gaps = [100.] * n
+    for t in [*range(41, 80, 2), None]:
+        points = [o.project(t or 60, atlas=t is None)[:2] for o in orbits]
+        for i, point in enumerate(points):
+            for j in range(i):
+                gap = math.dist(point, points[j])
+                if gap < gaps[i]:
+                    gaps[i] = gap
+                if gap < gaps[j]:
+                    gaps[j] = gap
+    return list(zip(orbits, gaps))
 
 
 def frames(i, orbit, x, y, scale):
@@ -93,105 +111,107 @@ def gradient(defs, name, stops):
 
 
 def optics(defs):
-    for i, tint in enumerate(STARS):
-        gradient(defs, f'halo{i}', [(0, '#ffffff', .96), (.1, tint, .85),
-                                     (.27, tint, .38), (.55, tint, .12), (1, tint, 0)])
-    gradient(defs, 'core', [(0, '#ffffff', 1), (.12, '#fffced', 1),
-                            (.28, '#ffe4aa', .96), (.44, '#ffac61', .64),
-                            (.67, '#ff7862', .23), (1, '#ff638f', 0)])
-    gradient(defs, 'diskLight', [(0, '#ffe9b0', .9), (.16, '#ec8769', .5),
-                                 (.34, '#985ae9', .34), (.72, '#204cbf', .25),
-                                 (1, '#13164b', 0)])
-    for name, tint in [('mist', '#4485ff'), ('violet', '#b569ff'), ('frost', '#83dbff')]:
-        gradient(defs, name, [(0, tint, .8), (.34, tint, .44), (1, tint, 0)])
+    gradient(defs, 'aureole', [(0, '#bcfaff', 1), (.28, '#54bfff', .5), (1, '#2976ff', 0)])
+    gradient(defs, 'haze', [(0, '#ffc27a', .66), (.27, '#995c5c', .28),
+                             (.63, '#385ecd', .2), (1, '#619aff', 0)])
+    for name, tint in [('mist', '#477ee9'), ('violet', '#9f73ed'),
+                       ('frost', '#94d9ff'), ('ember', '#ffb16e'), ('dust', '#010616')]:
+        gradient(defs, name, [(0, tint, .92), (.37, tint, .48), (1, tint, 0)])
 
 
 def star(group, count, kind, i):
-    """The diffraction rays, core and halo grow continuously with activity."""
+    """Original four-point contribution stars with activity-sensitive light."""
     power = math.log1p(count)
-    tint = STARS[kind]
     glow = add(group, 'g', style=f'animation:pulse {3.2+i%9*.31:.2f}s ease-in-out -{i%11*.43:.2f}s infinite alternate')
-    add(glow, 'circle', r=round(14+3.4*power, 2), fill=f'url(#halo{kind})',
-        opacity=round(.54 + .45 * count/(count+7), 3))
-    if count >= 5:
-        add(glow, 'path', d='M-14 0L0 -.7 14 0 0 .7Z', fill=tint, opacity='.86',
-            transform=f'scale({.78+power*.18:.2f} 1)')
+    add(glow, 'circle', r=round(20+1.7*power, 2), fill='url(#aureole)')
     if count >= 10:
         add(glow, 'path', d='M-7 -7L0 -.7 7 -7 .7 0 7 7 0 .7 -7 7 -.7 0Z',
-            fill='#fff3b0', opacity=round(count/(count+30), 3))
-    add(group, 'path', d='M0 -10Q.55 -.7 8.5 0Q.55 .7 0 10Q-.55 .7 -8.5 0Q-.55 -.7 0 -10',
-        fill=tint)
-    add(group, 'path', d='M0 -7Q.5 -.45 6 0Q.5 .45 0 7Q-.5 .45 -6 0Q-.5 -.45 0 -7',
-        fill='#ffffff')
-    add(group, 'circle', r=round(1.7+.17*power, 2), fill='white')
+            fill='#fff3b0', opacity=round(.65*count/(count+30), 3))
+    add(group, 'path', d='M0 -14L1.8 -1.8 14 0 1.8 1.8 0 14 -1.8 1.8 -14 0 -1.8 -1.8Z',
+        fill=STARS[kind])
+    add(group, 'circle', r=round(3.9+.24*power, 2), fill=STARS[kind])
+    add(group, 'circle', r=round(1.42+.16*power, 2), fill='white')
 
 
-def layer(parent, speed, atlas):
-    if atlas:
-        return add(parent, 'g')
-    # All layers align with the interactive chart at 60% of the animation.
-    return add(parent, 'g', style=f'animation:spin 16s linear infinite;--s:{-60*speed:.6f}rad;--e:{40*speed:.6f}rad')
-
-
-def nebula(defs, parent, cal, atlas=False):
-    """Draw gas, dust and the central bulge separately from the data stars."""
-    optics(defs)
+def clouds(disk, cal, atlas):
+    """Ragged gas ridges and cool blue clusters behind the original star dust."""
     rng = random.Random(714)
     energy = cal.total / (cal.total + 450)
-    cx, cy = ATLAS if atlas else CENTER
-    disk = add(parent, 'g', transform=f'translate({cx} {cy}) rotate(-12) scale(1 {".5" if atlas else ".442"})')
-    add(disk, 'circle', r=298, fill='url(#diskLight)')
-    gas = layer(disk, .022, atlas)
+    # Leave both original sun circles and all ten independently turning rings intact.
+    scene = ET.Element('g', {} if atlas else {'style': 'animation:ring8 16s linear infinite'})
+    disk.insert(0, scene)
+    add(scene, 'circle', r=280, fill='url(#haze)')
     for arm in range(ARMS):
-        # Overlapping translucent gas clouds give the arms ragged edges.
-        for j in range(76):
-            r = 24 + j*3.35
-            a = spiral(r, arm) + rng.gauss(0, .053)
-            tint = rng.choice(('mist', 'violet', 'mist', 'frost'))
-            alpha = (1 - (r/282)**3) * (.16 + .16*energy)
-            add(gas, 'circle', cx=round(r*math.cos(a), 1), cy=round(r*math.sin(a), 1),
-                r=rng.randint(22, 57), fill=f'url(#{tint})', opacity=round(alpha, 3))
-        # Thin branching filaments. The shaded edge separates adjacent arms.
-        for j in range(32):
-            start = rng.uniform(28, 174)
-            length = min(256-start, rng.uniform(30, 112))
-            offset = rng.gauss(0, .094)
-            points = []
-            for k in range(26):
-                r = start + length*k/25
-                a = spiral(r, arm) + offset + .024*math.sin(k*.43+arm)
-                points.append(f'{r*math.cos(a):.1f} {r*math.sin(a):.1f}')
-            add(gas, 'path', d='M'+'L'.join(points), fill='none', stroke_linecap='round',
-                stroke=rng.choice(('#6aaaff', '#d2f4ff', '#121331', '#9b84ff')),
-                stroke_width=rng.choice((.6, 1, 2, 4, 7)), opacity=round(rng.uniform(.04, .15), 3))
-    # Batch fine dust by color and radius band to keep the SVG lightweight.
-    for lo, hi in ((22, 98), (98, 177), (177, 267)):
-        dust = layer(disk, Orbit((lo+hi)/2, 0).speed, atlas)
-        for width, color, opacity, density in [
-                (.8, '#9bbaff', .5, 1230), (1.3, '#8feaff', .54, 480),
-                (1.6, '#edeaff', .75, 170), (2.2, '#ffc7aa', .47, 60)]:
-            dots = []
-            for j in range(int(density*(.66 + energy))):
-                r = rng.uniform(lo, hi)
-                a = spiral(r, j % ARMS) + rng.gauss(0, .1 if j%5 else .34)
-                dots.append(f'M{r*math.cos(a):.1f} {r*math.sin(a):.1f}h.01')
-            add(dust, 'path', d=''.join(dots), fill='none', stroke=color,
-                stroke_linecap='round', stroke_width=width, opacity=opacity)
-        # Knots of gas along the arm edges break up the smooth spiral.
-        for j in range(40):
-            r = rng.uniform(lo, hi)
-            a = spiral(r, j % ARMS) + rng.gauss(0, .16)
-            knot = add(dust, 'g', transform=f'translate({r*math.cos(a):.1f} {r*math.sin(a):.1f})')
-            color = rng.choice(('violet', 'violet', 'frost', 'mist'))
-            for k in range(4):
-                add(knot, 'circle', cx=round(rng.gauss(0, 8), 1), cy=round(rng.gauss(0, 8), 1),
-                    r=rng.randint(5, 22), fill=f'url(#{color})', opacity=round(.12+energy*.25, 2))
-    add(disk, 'circle', r=102, fill='url(#core)', opacity='.88')
-    nucleus = add(parent, 'g', transform=f'translate({cx} {cy})')
-    add(nucleus, 'circle', r=round(33+energy*18, 2), fill='url(#core)')
-    add(nucleus, 'ellipse', rx=116, ry=3.5, fill='url(#core)', opacity='.74')
-    add(nucleus, 'ellipse', rx=1.4, ry=34, fill='url(#core)', opacity='.76')
-    add(nucleus, 'ellipse', rx=10, ry=5, fill='#fffef3')
+        for j in range(100):
+            r = 32 + j * 2.36
+            a = spiral(r, arm) + rng.gauss(0, .19)
+            x, y = r*math.cos(a), r*math.sin(a)
+            fade = min(1, (r-30)/52, (276-r)/65)
+            color = rng.choice(('mist', 'frost', 'mist', 'violet'))
+            add(scene, 'circle', cx=round(x, 1), cy=round(y, 1), r=rng.randint(24, 59),
+                fill=f'url(#{color})', opacity=round(fade*(.11+.10*energy), 3))
+        for lane in range(4):
+            # Dark lanes cut into the luminous edges. A correlated random walk
+            # branches into smaller knots instead of tracing a smooth line.
+            offset = 0
+            for j in range(122):
+                r = 46 + j * 1.74
+                offset = .88*offset + rng.gauss(0, 2.1)
+                a = spiral(r, arm) + (-.46, -.14, .12, .53)[lane] + offset/r
+                x, y = r*math.cos(a), r*math.sin(a)
+                shade = lane in (0, 3)
+                tint = 'dust' if shade else rng.choice(('frost', 'mist', 'violet'))
+                fade = min(1, (r-44)/48, (270-r)/65)
+                alpha = (.39 if shade else .12+.1*energy)*fade
+                add(scene, 'circle', cx=round(x, 1), cy=round(y, 1), r=rng.randint(7, 22),
+                    fill=f'url(#{tint})', opacity=round(alpha, 3))
+
+    # Granular dust pockets, warm nurseries and clusters of pinpoints.
+    # Batch points by color so the browser rotates just one group of paths.
+    grains = [[] for _ in range(5)]
+    for i in range(195):
+        r = rng.uniform(78, 248)
+        a = spiral(r, i % ARMS) + rng.gauss(0, .45)
+        x, y = r*math.cos(a), r*math.sin(a)
+        spread = rng.uniform(2, 12)
+        tone = rng.choice((0, 0, 1, 2, 3))
+        if tone == 3:
+            add(scene, 'circle', cx=round(x, 1), cy=round(y, 1), r=round(2*spread, 1),
+                fill='url(#ember)', opacity='.21')
+        for j in range(int(24 + energy*54)):
+            px, py = x+rng.gauss(0, spread), y+rng.gauss(0, spread)
+            grains[4 if j % 6 == 0 else tone].append(f'M{px:.1f} {py:.1f}h.01')
+    for dots, (tint, size, alpha) in zip(grains, (
+            ('#89bdff', 1.6, .32), ('#c0e8ff', 1.1, .60), ('#8a99ff', 2.2, .24),
+            ('#ffddad', 1.2, .49), ('#eefaff', .7, .87))):
+        add(scene, 'path', d=''.join(dots), fill='none', stroke=tint,
+            stroke_linecap='round', stroke_width=size, opacity=alpha)
+    filaments(scene)
+    if not atlas:
+        add(scene, 'circle', r=103, fill='url(#sun)', opacity='.72')
+
+
+def filaments(scene):
+    """Build branching dust lanes from wisps at three different scales."""
+    rng = random.Random(178)
+    palette = [('#4775d7', .074, 12), ('#659cff', .16, 4.3), ('#9edaff', .4, 1.45),
+               ('#15152c', .28, 8), ('#040a19', .24, 2.4), ('#caf2ff', .72, .75)]
+    batches = [[] for _ in palette]
+    for i in range(280):
+        radius = rng.uniform(83, 249)
+        angle = spiral(radius, i % 2) + rng.gauss(0, .55)
+        shadow = i % 4 == 0
+        for j in range(15):
+            radius += rng.gauss(0, 3)
+            angle += rng.uniform(-.025, .052)
+            for k in range(5):
+                r = max(65, radius + rng.gauss(0, 5))
+                t = angle + rng.gauss(0, .041)
+                tone = (3 if k == 0 else 4) if shadow else (0, 1, 1, 2, 5)[k]
+                batches[tone].append(f'M{r*math.cos(t):.1f} {r*math.sin(t):.1f}h.01')
+    for (tint, opacity, size), dots in zip(palette, batches):
+        add(scene, 'path', d=''.join(dots), fill='none', stroke=tint, opacity=opacity,
+            stroke_width=size, stroke_linecap='round')
 
 
 def background(group):
@@ -210,19 +230,29 @@ def background(group):
             dust.append(f'M{x:.1f} {y:.1f}h.01')
         add(group, 'path', d=''.join(dust), fill='none', stroke='#9fbefc',
             stroke_width=width, stroke_linecap='round', opacity=opacity)
+    # The old background bitmap was blocked in GitHub's standalone viewer.
+    # Use a distant, uneven ribbon of dust in the same part of the frame.
+    mist, stars = [], []
+    for i in range(190):
+        y = rng.uniform(-15, 154)
+        x = 825 - y*1.14 + 18*math.sin(y*.06) + rng.gauss(0, 33)
+        if i % 4 == 0:
+            add(group, 'ellipse', cx=round(x, 1), cy=round(y, 1),
+                rx=32, ry=21, fill='url(#violet)', opacity='.085')
+        for j in range(20):
+            px = x + rng.gauss(0, 11)
+            py = y + rng.gauss(0, 7)
+            (stars if j%3 else mist).append(f'M{px:.1f} {py:.1f}h.01')
+    for dots, width, alpha in [(mist, 3.5, .08), (stars, .65, .53)]:
+        add(group, 'path', d=''.join(dots), fill='none', stroke='#aac8fc',
+            stroke_width=width, stroke_linecap='round', opacity=alpha)
 
 
 def configure(v, a, cal):
-    # Keep the existing starfield, meteors, keyboard animation and chart.
-    # The galaxy itself uses identical geometry in the banner and atlas.
-    style = """
-@keyframes spin{from{transform:rotate(var(--s))}to{transform:rotate(var(--e))}}
-@keyframes pulse{from{opacity:.68}to{opacity:1}}
-"""
-    v[1][1].text += style
-    a[1][0].text += style
-    cloud = v[2][4]
-    nebula(v[1], cloud, cal)
+    style = '@keyframes pulse{from{opacity:.78}to{opacity:1}}'
+    for defs in (v[1], a[1]):
+        defs.find('{http://www.w3.org/2000/svg}style').text += style
+        optics(defs)
     background(v[2][1][0])
-    atlas_cloud = a[2][7]
-    nebula(a[1], atlas_cloud, cal, atlas=True)
+    clouds(v[2][4][0][0], cal, atlas=False)
+    clouds(a[2][7], cal, atlas=True)
