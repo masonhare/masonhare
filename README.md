@@ -1,8 +1,8 @@
-[![My GitHub contribution calendar turns into a spiral galaxy · AI and Full-Stack Software Engineering · Machine Learning and Backend Systems](https://raw.githubusercontent.com/masonhare/masonhare/0cf03e6628ff2da472bae281e224aa318c7f89ea/vortex.svg)](https://raw.githubusercontent.com/masonhare/masonhare/0cf03e6628ff2da472bae281e224aa318c7f89ea/atlas.svg "Open the galaxy to hover or tap a day")
+[![My GitHub contribution calendar turns into a spiral galaxy · AI and Full-Stack Software Engineering · Machine Learning and Backend Systems](https://cdn.jsdelivr.net/gh/masonhare/masonhare@0cf03e6628ff2da472bae281e224aa318c7f89ea/vortex.svg)](https://raw.githubusercontent.com/masonhare/masonhare/0cf03e6628ff2da472bae281e224aa318c7f89ea/atlas.svg "Open the galaxy to hover or tap a day")
 
 <p align="center">
-  <a href="https://masonhare.pages.dev/"><img src="./portfolio.svg" alt="Portfolio" height="32"></a>&nbsp;&nbsp;
-  <a href="https://www.linkedin.com/in/masonhare/"><img src="./linkedin.svg" alt="LinkedIn" height="32"></a>&nbsp;&nbsp;
+  <a href="https://masonhare.pages.dev/"><img src="https://cdn.jsdelivr.net/gh/masonhare/masonhare@main/portfolio.svg" alt="Portfolio" height="32"></a>&nbsp;&nbsp;
+  <a href="https://www.linkedin.com/in/masonhare/"><img src="https://cdn.jsdelivr.net/gh/masonhare/masonhare@main/linkedin.svg" alt="LinkedIn" height="32"></a>&nbsp;&nbsp;
   <img src="https://komarev.com/ghpvc/?username=masonhare&amp;label=Visitors&amp;color=087E85&amp;style=for-the-badge" height="32" alt="Visitors">
 </p>
 
@@ -12,7 +12,7 @@ I study computer science at California State University, Northridge, and graduat
 
 ### [StopGuardian](https://github.com/masonhare/StopGuardian) · Adaptive traffic signals
 
-[![Illustration of a four-way intersection. Rainbow DQN uses queues and the current light to decide whether to hold or advance the signal.](./intersection.svg)](https://github.com/masonhare/StopGuardian#demo)
+[![Illustration of a four-way intersection. Rainbow DQN uses queues and the current light to decide whether to hold or advance the signal.](https://cdn.jsdelivr.net/gh/masonhare/masonhare@main/intersection.svg)](https://github.com/masonhare/StopGuardian#demo)
 
 I trained a Rainbow DQN agent in PyTorch, ran **150 tuning trials** and analyzed **over 200,000 interactions**. In my SUMO simulations, queues averaged 40–45 vehicles with fixed timers. With the agent, typical averages ranged from 25 vehicles to the low 30s.
 
@@ -34,15 +34,15 @@ Two of my [merged fixes](https://github.com/dreamshiftdev/dreamshift/pulls?q=is%
 ## GitHub activity
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/masonhare/masonhare/0cf03e6628ff2da472bae281e224aa318c7f89ea/streak.svg" alt="Contributions this year and all time, current streak and longest streak">
+  <img src="https://cdn.jsdelivr.net/gh/masonhare/masonhare@0cf03e6628ff2da472bae281e224aa318c7f89ea/streak.svg" alt="Contributions this year and all time, current streak and longest streak">
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/masonhare/masonhare/0cf03e6628ff2da472bae281e224aa318c7f89ea/radar.svg" width="414" alt="Activity radar showing commits, pull requests, reviews, issues, stars earned and public repositories">
-  <img src="https://raw.githubusercontent.com/masonhare/masonhare/0cf03e6628ff2da472bae281e224aa318c7f89ea/code.svg" width="414" alt="Language percentages averaged across my public projects">
+  <img src="https://cdn.jsdelivr.net/gh/masonhare/masonhare@0cf03e6628ff2da472bae281e224aa318c7f89ea/radar.svg" width="405" alt="Activity radar showing commits, pull requests, reviews, issues, stars earned and public repositories">
+  <img src="https://cdn.jsdelivr.net/gh/masonhare/masonhare@0cf03e6628ff2da472bae281e224aa318c7f89ea/code.svg" width="405" alt="Language percentages averaged across my public projects">
 </p>
 
-![Weekly contributions by calendar year and daily activity over the last 365 days](https://raw.githubusercontent.com/masonhare/masonhare/0cf03e6628ff2da472bae281e224aa318c7f89ea/history.svg)
+![Weekly contributions by calendar year and daily activity over the last 365 days](https://cdn.jsdelivr.net/gh/masonhare/masonhare@0cf03e6628ff2da472bae281e224aa318c7f89ea/history.svg)
 
 <details>
 <summary>How I calculate these charts</summary>
@@ -61,15 +61,15 @@ Two of my [merged fixes](https://github.com/dreamshiftdev/dreamshift/pulls?q=is%
 
 **Languages**
 
-<img height="32" src="https://skillicons.dev/icons?i=python,go,ts,js,java,c,cpp,php,html,css" alt="Python, Go, TypeScript, JavaScript, Java, C, C++, PHP, HTML, CSS" title="Python, Go, TypeScript, JavaScript, Java, C, C++, PHP, HTML, CSS"> <img height="32" src="./languages.svg" alt="SQL">
+<img height="32" src="https://skillicons.dev/icons?i=python,go,ts,js,java,c,cpp,php,html,css" alt="Python, Go, TypeScript, JavaScript, Java, C, C++, PHP, HTML, CSS" title="Python, Go, TypeScript, JavaScript, Java, C, C++, PHP, HTML, CSS"> <img height="32" src="https://cdn.jsdelivr.net/gh/masonhare/masonhare@main/languages.svg" alt="SQL">
 
 **AI & machine learning**
 
-<img height="32" src="https://skillicons.dev/icons?i=pytorch,tensorflow,opencv" alt="PyTorch, TensorFlow, OpenCV" title="PyTorch, TensorFlow, OpenCV"> <img height="32" src="./ml.svg" alt="Keras, Gymnasium, Optuna, Ray Tune, TensorBoard, Gemini API">
+<img height="32" src="https://skillicons.dev/icons?i=pytorch,tensorflow,opencv" alt="PyTorch, TensorFlow, OpenCV" title="PyTorch, TensorFlow, OpenCV"> <img height="32" src="https://cdn.jsdelivr.net/gh/masonhare/masonhare@main/ml.svg" alt="Keras, Gymnasium, Optuna, Ray Tune, TensorBoard, Gemini API">
 
 **Web & databases**
 
-<img height="32" src="https://skillicons.dev/icons?i=react,electron,nodejs,express,sqlite,mysql,sequelize" alt="React, Electron, Node.js, Express.js, SQLite, MySQL, Sequelize" title="React, Electron, Node.js, Express.js, SQLite, MySQL, Sequelize"> <img height="32" src="./web.svg" alt="EJS, REST APIs">
+<img height="32" src="https://skillicons.dev/icons?i=react,electron,nodejs,express,sqlite,mysql,sequelize" alt="React, Electron, Node.js, Express.js, SQLite, MySQL, Sequelize" title="React, Electron, Node.js, Express.js, SQLite, MySQL, Sequelize"> <img height="32" src="https://cdn.jsdelivr.net/gh/masonhare/masonhare@main/web.svg" alt="EJS, REST APIs">
 
 **Infrastructure**
 
@@ -77,8 +77,8 @@ Two of my [merged fixes](https://github.com/dreamshiftdev/dreamshift/pulls?q=is%
 
 **Data, simulation & networking**
 
-<img height="32" src="./data.svg" alt="NumPy, pandas, SUMO, TraCI, Wireshark, Npcap">
+<img height="32" src="https://cdn.jsdelivr.net/gh/masonhare/masonhare@main/data.svg" alt="NumPy, pandas, SUMO, TraCI, Wireshark, Npcap">
 
 ### Contribution snake
 
-![Three snakes follow my GitHub contributions this calendar year](https://raw.githubusercontent.com/masonhare/masonhare/0cf03e6628ff2da472bae281e224aa318c7f89ea/activity.svg)
+![Three snakes follow my GitHub contributions this calendar year](https://cdn.jsdelivr.net/gh/masonhare/masonhare@0cf03e6628ff2da472bae281e224aa318c7f89ea/activity.svg)
