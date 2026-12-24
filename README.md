@@ -7,7 +7,7 @@
   <a href="https://www.linkedin.com/in/masonhare/"><img src="./linkedin.svg" alt="LinkedIn" height="32"></a>
 </p>
 
-[![My GitHub contribution calendar turns into a spiral galaxy · AI and Full-Stack Software Engineering · Machine Learning and Backend Systems](https://raw.githubusercontent.com/masonhare/masonhare/4cb19b9c6546ded4053c0187d9fb907a7472b310/vortex.svg)](https://raw.githubusercontent.com/masonhare/masonhare/4cb19b9c6546ded4053c0187d9fb907a7472b310/atlas.svg "Open the galaxy to hover or tap a day")
+[![My GitHub contribution calendar turns into a spiral galaxy · AI and Full-Stack Software Engineering · Machine Learning and Backend Systems](https://raw.githubusercontent.com/masonhare/masonhare/4855a8b2570f38e923295100fc1c1421b73bfe72/vortex.svg)](https://raw.githubusercontent.com/masonhare/masonhare/4855a8b2570f38e923295100fc1c1421b73bfe72/atlas.svg "Open the galaxy to hover or tap a day")
 
 ## Hi, I'm Mason
 
@@ -61,4 +61,4 @@ I also [updated the agent loop](https://github.com/dreamshiftdev/dreamshift/pull
 
 ### GitHub Contribution Snake
 
-![Three snakes follow my GitHub contributions this calendar year](https://raw.githubusercontent.com/masonhare/masonhare/4cb19b9c6546ded4053c0187d9fb907a7472b310/activity.svg)
+![Three snakes follow my GitHub contributions this calendar year](https://raw.githubusercontent.com/masonhare/masonhare/4855a8b2570f38e923295100fc1c1421b73bfe72/activity.svg)
