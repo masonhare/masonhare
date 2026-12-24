@@ -1,8 +1,10 @@
+import math
 import unittest
 from datetime import date, timedelta
 from xml.etree import ElementTree as ET
 
-from render import Calendar, Day, SERPENTS, render, route, track
+from galaxy import layout
+from render import Calendar, Day, SERPENTS, galaxies, render, route, track
 
 
 def sample(year, every=7):
@@ -40,6 +42,39 @@ class CalendarTest(unittest.TestCase):
             self.assertEqual(images['activity.svg'].count(b'class="lit"'), count)
             self.assertEqual(images['vortex.svg'].count(b'class="day"'), count)
             self.assertEqual(images['atlas.svg'].count(b'class="entry"'), 366)
+            atlas = ET.fromstring(images['atlas.svg'])
+            stars = atlas.findall(".//{*}circle[@class='target']")
+            self.assertEqual(len(stars), count)
+            self.assertEqual(len({(s.get('cx'), s.get('cy')) for s in stars}), count)
+            for i, s in enumerate(stars):
+                x, y, r = (float(s.get(key)) for key in ('cx', 'cy', 'r'))
+                for other in stars[:i]:
+                    gap = math.hypot(x-float(other.get('cx')), y-float(other.get('cy')))
+                    self.assertGreater(gap, r+float(other.get('r')))
+
+    def test_orbits_keep_their_positions_and_clearance(self):
+        current = layout(53)
+        self.assertEqual([o for o, _ in current], [o for o, _ in layout(54)[:-1]])
+        self.assertGreater(len({o.speed for o, _ in current}), 1)
+        for t in range(41, 80, 2):
+            points = [o.project(t)[:2] for o, _ in current]
+            for i, (x, y) in enumerate(points):
+                self.assertTrue(330 < x < 850 and 10 < y < 264)
+                for p in points[:i]:
+                    self.assertGreaterEqual(math.dist((x, y), p)+.02, current[i][1])
+
+    def test_galaxy_tracks_busy_days_without_duplicate_stars(self):
+        def build(count):
+            days = sample(2026, 400)
+            days[0] = Day(days[0].date, count, 4)
+            v, a = galaxies(Calendar(2026, days))
+            self.assertEqual(len(v.findall(".//*[@class='day']")), 1)
+            star, = a.findall(".//{*}circle[@class='target']")
+            self.assertIn(f'{count} contributions', star.get('aria-label'))
+            return ET.tostring(v.find(".//*[@class='light']")), ET.tostring(a)
+
+        self.assertEqual(build(57), build(57))
+        self.assertNotEqual(build(5)[0], build(57)[0])
 
     def test_reject_incomplete_or_repeated_dates(self):
         days = sample(2026)

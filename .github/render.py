@@ -10,13 +10,14 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from pathlib import Path
 
+from galaxy import add, configure, frames, layout, star as draw_star
+
 ART = Path(__file__).parent / 'art'
 SVG = 'http://www.w3.org/2000/svg'
 ET.register_namespace('', SVG)
 ET.register_namespace('xlink', 'http://www.w3.org/1999/xlink')
 LEVELS = ['NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE']
 GREENS = ['#203044', '#0e603b', '#07934a', '#2cc962', '#8cfa97']
-STARS = ['#70f5ce', '#73caff', '#ffd273']
 
 
 @dataclass(frozen=True)
@@ -86,12 +87,6 @@ def load(name):
     return ET.parse(ART / (name + '.svg')).getroot()
 
 
-def add(parent, tag, **attrs):
-    el = ET.SubElement(parent, tag, {k.replace('_', '-'): str(v) for k, v in attrs.items()})
-    el.tail = '\n'
-    return el
-
-
 def mark(el, day):
     el.set('data-date', day.date.isoformat())
     el.set('data-count', str(day.count))
@@ -101,29 +96,11 @@ def mark(el, day):
 def legend(group, cal):
     group[0][0].text = f'GITHUB ACTIVITY  /  {cal.year}'
     group[0][1].text = f'{cal.total:,} contributions'
-    group[0][2].text = f'{cal.active} stars · one per active day'
-
-
-def orbit(i, n):
-    # Distribute stars along spiral arms around the existing galaxy artwork.
-    radius = 38 + 179 * math.sqrt((i + .5) / n)
-    angle = i * 2.399963 + radius * .012
-    return radius, angle
-
-
-def frames(i, n, x, y, size):
-    radius, angle = orbit(i, n)
-    css = []
-    for t in range(25, 96, 2):
-        f = min(1, (t - 25) / 16, (95 - t) / 16)
-        f = f * f * (3 - 2 * f)
-        a = angle + (t - 60) * .043
-        sx = 590 + radius * math.cos(a)
-        sy = 137 + radius * (.42 * math.sin(a) - .19 * math.cos(a))
-        px, py = x + f * (sx - x), y + f * (sy - y)
-        scale = 1 + f * (size - 1)
-        css.append(f'{t}%{{transform:translate({px:.2f}px,{py:.2f}px) scale({scale:.2f})}}')
-    return f'@keyframes d{i}{{' + ''.join(css) + '}'
+    unit = 'star' if cal.active == 1 else 'stars'
+    group[0][2].text = f'{cal.active} {unit} · one per active day'
+    for i, row in enumerate(group[0][3]):
+        row[0].set('transform', f'scale({(.62, .78, 1.05)[i]})')
+        draw_star(row[0], (1, 3, 8)[i], i, i)
 
 
 def atlas_entry(targets, day, x, y, star):
@@ -132,11 +109,17 @@ def atlas_entry(targets, day, x, y, star):
     attrs = {'class': 'target', 'role': 'button', 'aria-label': f'{label}, {day.label}',
              'fill': 'transparent'}
     if star:
-        add(entry, 'circle', cx=star[0], cy=star[1], r=9, tabindex=-1, **attrs)
+        add(entry, 'circle', cx=star[0], cy=star[1], r=star[2], tabindex=-1, **attrs)
     add(entry, 'rect', x=x-7.5, y=y-7.5, width=15, height=15, tabindex=0, **attrs)
     read = add(entry, 'g', **{'class': 'readout'})
     if star:
-        add(read, 'circle', cx=star[0], cy=star[1], r=11, fill='none', stroke='white')
+        # Keep the trace on the right side of the atlas above the calendar
+        # so it cannot cross the legend or cover the date readout.
+        link = f'M{star[0]} {star[1]} V305 C{star[0]} 336 {x} 307 {x} {y}'
+        add(read, 'path', d=link, fill='none', stroke='#0a1022', stroke_width=3, opacity=.72)
+        add(read, 'path', d=link, fill='none', stroke='#a6ffe5', stroke_width=1.4,
+            stroke_dasharray='2 4', stroke_linecap='round')
+        add(read, 'circle', cx=star[0], cy=star[1], r=star[2]+1, fill='none', stroke='white')
     add(read, 'rect', x=x-7, y=y-7, width=14, height=14, rx=3, fill='none', stroke='white')
     add(read, 'rect', x=42, y=242, width=282, height=55, rx=10, fill='#0b1c30', stroke='#65dfc1')
     add(read, 'text', x=183, y=265, font_size=16, font_weight='bold', fill='white').text = label
@@ -145,10 +128,16 @@ def atlas_entry(targets, day, x, y, star):
 
 def galaxies(cal):
     v, a = load('vortex'), load('atlas')
+    configure(v, a, cal)
+    positions = layout(cal.active)
     chart, art = v[2][5], a[2]
     chart[1].text = cal.headline
     chart[3].text = f'{cal.active} active days'
     art[-1].text = cal.headline
+    if cal.active:
+        peak = max(cal.days, key=lambda d: d.count)
+        label = f'Peak day   {peak.date:%b} {peak.date.day}  ·  {peak.label}'
+        add(art, 'text', x=834, y=496, text_anchor='end', font_size=12, fill='#ffd38a').text = label
     key = v[2][-1]
     v[2].remove(key)
     legend(key, cal)
@@ -166,25 +155,19 @@ def galaxies(cal):
         if day.count:
             i = len(css)
             kind = int(day.count > 1) + int(day.count >= 5)
-            tint = STARS[kind]
-            radius, angle = orbit(i, cal.active)
-            star = (round(583 + radius * math.cos(angle), 2),
-                    round(159 + radius * (.46 * math.sin(angle) - .22 * math.cos(angle)), 2))
-            size = (3.2, 4.3, 5.5)[kind]
-            g = add(art, 'g', transform=f'translate({star[0]} {star[1]}) scale({size})')
-            add(g, 'circle', r=3.45, fill='url(#glow)')
-            add(g, 'path', d='M0 -2.25Q.17 -.17 2 0Q.17 .17 0 2.25Q-.17 .17 -2 0Q-.17 -.17 0 -2.25', fill=tint)
-            add(g, 'circle', r=.68, fill=tint)
-            add(g, 'circle', r=.3, fill='white')
-            css.append(frames(i, cal.active, x, y, (.45, .65, .85)[kind]))
+            orbit, space = positions[i]
+            sx, sy, depth = orbit.project(atlas=True)
+            # Reserve space for the largest apparent size on the near side.
+            size = min(.44 + .209*math.log1p(day.count), space/17.5)
+            star = (sx, sy, min(10, round(.49*space, 2)))
+            g = add(art, 'g', transform=f'translate({sx} {sy}) scale({size*(1+.11*depth):.3f})')
+            draw_star(g, day.count, kind, i)
+            css.append(frames(i, orbit, x, y, size))
             particle = add(v[2], 'g', style=f'animation-name:d{i};transform:translate({x}px,{y}px)',
                            **{'class': 'day'})
             add(particle, 'title').text = f'{day.date} · {day.label}'
-            add(particle, 'circle', r=25, fill='url(#blue)', **{'class': 'light'})
-            light = add(particle, 'g', fill=tint, **{'class': 'light'})
-            add(light, 'circle', r=5)
-            add(light, 'path', d='M0 -16L2 -2 16 0 2 2 0 16 -2 2 -16 0 -2 -2Z')
-            add(light, 'circle', r=2, fill='white')
+            light = add(particle, 'g', **{'class': 'light'})
+            draw_star(light, day.count, kind, i)
             tile = add(particle, 'g', **{'class': 'square'})
             mark(particle, day)
         else:
