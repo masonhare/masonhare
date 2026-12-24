@@ -7,7 +7,7 @@
   <a href="https://www.linkedin.com/in/masonhare/"><img src="./linkedin.svg" alt="LinkedIn" height="32"></a>
 </p>
 
-[![My GitHub contribution calendar turns into a spiral galaxy · AI and Full-Stack Software Engineering · Machine Learning and Backend Systems](https://raw.githubusercontent.com/masonhare/masonhare/4855a8b2570f38e923295100fc1c1421b73bfe72/vortex.svg)](https://raw.githubusercontent.com/masonhare/masonhare/4855a8b2570f38e923295100fc1c1421b73bfe72/atlas.svg "Open the galaxy to hover or tap a day")
+[![My GitHub contribution calendar turns into a spiral galaxy · AI and Full-Stack Software Engineering · Machine Learning and Backend Systems](https://raw.githubusercontent.com/masonhare/masonhare/1dcb5bc8e63f1f2fb9823971f401957c035e772e/vortex.svg)](https://raw.githubusercontent.com/masonhare/masonhare/1dcb5bc8e63f1f2fb9823971f401957c035e772e/atlas.svg "Open the galaxy to hover or tap a day")
 
 ## Hi, I'm Mason
 
@@ -56,9 +56,9 @@ I also [updated the agent loop](https://github.com/dreamshiftdev/dreamshift/pull
 ### My Stats
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com/?user=masonhare&amp;theme=dark&amp;background=10161F&amp;ring=FFCA69&amp;fire=FFCA69&amp;currStreakLabel=62DFBF&amp;border=303B47" alt="GitHub contributions, current streak and longest streak">
+  <img src="https://raw.githubusercontent.com/masonhare/masonhare/1dcb5bc8e63f1f2fb9823971f401957c035e772e/streak.svg" alt="GitHub contributions, current streak and longest streak">
 </p>
 
 ### GitHub Contribution Snake
 
-![Three snakes follow my GitHub contributions this calendar year](https://raw.githubusercontent.com/masonhare/masonhare/4855a8b2570f38e923295100fc1c1421b73bfe72/activity.svg)
+![Three snakes follow my GitHub contributions this calendar year](https://raw.githubusercontent.com/masonhare/masonhare/1dcb5bc8e63f1f2fb9823971f401957c035e772e/activity.svg)
