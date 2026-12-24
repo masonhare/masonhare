@@ -2,7 +2,7 @@ import unittest
 from datetime import date, timedelta
 from xml.etree import ElementTree as ET
 
-from render import Calendar, Day, render
+from render import Calendar, Day, SERPENTS, render, route, track
 
 
 def sample(year, every=7):
@@ -46,6 +46,31 @@ class CalendarTest(unittest.TestCase):
         for bad in (days[1:], days[:-1] + days[:1]):
             with self.assertRaises(ValueError):
                 Calendar(2026, bad)
+
+    def test_each_snake_can_cross_its_own_body(self):
+        for i, (_, _, pixels, *_) in enumerate(SERPENTS):
+            _, samples, _ = track(route([], i))
+            # A later point must return to an earlier one while the first
+            # point is still under the body, beyond a simple hairpin.
+            self.assertTrue(any(
+                90 < d2 - d1 < pixels - 10 and abs(p2 - p1) < 4
+                for p1, d1 in samples[::8] for p2, d2 in samples[::3]
+            ))
+
+    def test_snake_routes_and_fades(self):
+        for every in (1, 9, 60):
+            cal = Calendar(2028, sample(2028, every))
+            svg = ET.fromstring(render(cal)['activity.svg'])
+            paths = [svg.find(f".//*[@id='track{i}']").get('d') for i in range(3)]
+            self.assertEqual(len(set(paths)), 3)
+            tiles = svg.findall(".//*[@class='lit']")
+            self.assertEqual(len(tiles), cal.active)
+            for tile in tiles:
+                fade = tile[-1]
+                times = list(map(float, fade.get('keyTimes').split(';')))
+                self.assertEqual((times[0], times[-1]), (0, 1))
+                self.assertEqual(sorted(set(times)), times)
+                self.assertEqual(len(times), len(fade.get('values').split(';')))
 
 
 if __name__ == '__main__':

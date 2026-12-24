@@ -198,7 +198,7 @@ def galaxies(cal):
 
 
 def track(points):
-    """Closed cubic path and distance at each tile for paced SVG motion."""
+    """Closed cubic path with arc-length samples for paced SVG motion."""
     tangents = []
     for i, p in enumerate(points):
         prev, nxt = points[i-1], points[(i+1) % len(points)]
@@ -210,11 +210,10 @@ def track(points):
         return f'{z.real:.2f} {z.imag:.2f}'
 
     path = 'M' + xy(points[0])
-    lengths, distance = {}, 0
+    samples, distance = [], 0
     for i, p in enumerate(points):
         j = (i+1) % len(points)
         end = points[j]
-        lengths[p] = distance
         a, b = p + tangents[i], end - tangents[j]
         path += f'C{xy(a)} {xy(b)} {xy(end)}'
         last = p
@@ -223,8 +222,169 @@ def track(points):
             u = 1 - t
             cur = u**3*p + 3*u*u*t*a + 3*u*t*t*b + t**3*end
             distance += abs(cur - last)
+            samples.append((cur, distance))
             last = cur
-    return path, lengths, distance
+    return path, samples, distance
+
+
+# Tail-to-head indices into the original sprite artwork, target body length
+# in pixels, and preferred loop centers on the outward and return legs.
+SERPENTS = (
+    (1, 48, 234, (124, 478, 676, 897), (242, 586, 794)),
+    (50, 86, 214, (280, 553, 815), (163, 395, 667, 918)),
+    (88, 137, 246, (185, 405, 728), (295, 510, 762)),
+)
+XLINK = '{http://www.w3.org/1999/xlink}href'
+
+
+def curl(style):
+    """Local control points. The exit crosses the entry before the tail clears it."""
+    if style == 0:  # A teardrop, crossing diagonally on the way out.
+        return [(-20, 7), (20, 42), (23, 64), (1, 77), (-23, 63),
+                (-19, 40), (18, 9)]
+    if style == 1:  # A tilted loop with a wider, sweeping exit.
+        return [(-24, 3), (12, 20), (22, 49), (2, 65), (-26, 54),
+                (-24, 30), (4, 16), (27, 11)]
+    # A figure eight. Each lobe passes over the preceding stretch of body.
+    return [(-33, 7), (11, 52), (34, 70), (51, 54), (43, 34),
+            (21, 31), (-16, 53), (-36, 70), (-54, 55), (-49, 35),
+            (-24, 31), (24, 6)]
+
+
+def lane(tiles, index, returning):
+    # Divide target rows between snakes. Each snake traverses the entire
+    # calendar in both directions. Keep the middle row with its nearest lane.
+    row = (1, 2, 0)[index] + (4 if returning else 0)
+    baseline = 51 + 18 * row
+    direction = -1 if returning else 1
+    preferred = SERPENTS[index][4 if returning else 3]
+    targets = [p for p in tiles if p.imag == baseline or
+               (p.imag == 105 and row == 4)]
+    # Steer between adjacent squares when both fit under the blue head.
+    # This avoids a rapid zigzag in weeks with consecutive active dates.
+    if row == 4:
+        columns = {}
+        for p in targets:
+            columns.setdefault(p.real, []).append(p.imag)
+        targets = [complex(x, sum(ys)/len(ys)) for x, ys in columns.items()]
+    controls = sorted(targets, key=lambda p: (p.real, p.imag))
+    # Prefer open space for loops. Even a packed year can turn between columns.
+    for j, anchor in enumerate(preferred):
+        style = (j + index + int(returning)) % 3
+        candidates = range(max(120, anchor-90), min(942, anchor+90), 3)
+        def clearance(x):
+            gap = min((abs(x-p.real) for p in controls), default=100)
+            return min(gap, 74) - abs(x-anchor)*.27
+        x = max(candidates, key=clearance)
+        gap = min((abs(x-p.real) for p in controls), default=100)
+        if gap < 45:
+            style = 0
+        depth = min((baseline-44 if returning else 166-baseline)/78,
+                    (1.13, .94, 1.02)[(index+j) % 3])
+        loop = [complex(x+dx, baseline+direction*dy*depth) for dx, dy in curl(style)]
+        # Insert as a unit so the backtracking arcs never get sorted away.
+        pos = next((k for k, p in enumerate(controls) if p.real > x), len(controls))
+        controls[pos:pos] = loop
+
+    # Bend long transits through quiet months, away from the labels.
+    result = []
+    for p in controls:
+        if result and p.real-result[-1].real > 110:
+            start = result[-1]
+            gap = p.real-start.real
+            result.extend([complex(start.real+gap*.32, baseline+direction*29),
+                           complex(start.real+gap*.73, baseline+direction*5)])
+        result.append(p)
+    return result[::-1] if returning else result
+
+
+def route(tiles, index):
+    return ([complex(61, 96)] + lane(tiles, index, False) +
+            [complex(1016, 105)] + lane(tiles, index, True))
+
+
+def animate_body(moving, artwork, index, length, start, duration):
+    """Space sprites by arc length and paint the neck above older coils."""
+    tail, head, pixels, *_ = SERPENTS[index]
+    track_id = f'#track{index}'
+    count = round(pixels / 3.1)
+    shadows = add(moving, 'g', transform='translate(0 1.8)')
+    body = add(moving, 'g', id=f'snake{index}')
+
+    def place(parent, sprite, step):
+        part = deepcopy(sprite)
+        motion = part[-1]
+        motion[0].set(XLINK, track_id)
+        offset = (start - step * pixels / count / length) % 1
+        motion.set('begin', f'{-offset*duration:.6f}s')
+        motion.set('dur', f'{duration:.6f}s')
+        parent.append(part)
+
+    shadow = artwork[tail-1][0]
+    for step in range(count, -1, -1):
+        if step % 2 == 0:
+            place(shadows, shadow, step)
+        if step == 0:
+            place(body, artwork[head], step)
+            continue
+        source = head - max(1, round(step*(head-tail)/count))
+        place(body, artwork[source], step)
+        if index == 2 and step % 2 == 0 and step+3 <= count:
+            # Paint jewels just behind the new segments so they remain
+            # visible without drawing the tail on top of the neck.
+            place(body, artwork[head+1], step+3)
+
+
+def illuminate(icon, events, duration):
+    """Fade each collected square back in, including across the loop boundary."""
+    hits = sorted(events)
+    # Cut the circular timeline at the longest quiet stretch. Group close
+    # passes so the tile stays dark while a snake doubles back over it.
+    gaps = [(t-hits[i-1] + (1 if i == 0 else 0), t) for i, t in enumerate(hits)]
+    _, first = max(gaps)
+    times, values = [], []
+    for t in sorted((h-first) % 1 for h in hits):
+        if times and t < times[-1] + .002:
+            del times[-2:]
+            del values[-2:]
+        else:
+            times.extend([t, t+.001])
+            values.extend([1, 0])
+        times.extend([t+1.85/duration, t+2.42/duration])
+        values.extend([0, 1])
+    times.append(1)
+    values.append(1)
+    add(icon, 'animate', attributeName='opacity',
+        keyTimes=';'.join(f'{t:.7f}' for t in times), values=';'.join(map(str, values)),
+        dur=f'{duration:.6f}s', begin=f'{(first-1)*duration:.6f}s', repeatCount='indefinite')
+
+
+def choreography(s, moving, tiles):
+    artwork = list(moving)
+    del moving[:]
+    template = s.find(".//*[@id='track']")
+    s[3].remove(template)
+    paths = [track(route(tiles, i)) for i in range(3)]
+    duration = max(d for _, _, d in paths) / 104
+    hits = {p: [] for p in tiles}
+    for i, (path, samples, distance) in enumerate(paths):
+        add(s[3], 'path', id=f'track{i}', d=path)
+        # Stagger the opening coils across the width of the calendar.
+        start = (.4875, .2375, .95625)[i]
+        animate_body(moving, artwork, i, distance, start, duration)
+        for p in tiles:
+            # Count incidental passes through other rows during a loop too.
+            # A continuous contact contributes only one fade per encounter.
+            inside = False
+            for point, length in samples:
+                contact = abs(p-point) <= 11
+                if contact and not inside:
+                    hits[p].append((length/distance - start) % 1)
+                inside = contact
+    for p, icon in tiles.items():
+        illuminate(icon, hits[p], duration)
+        s.append(icon)
+    s.append(moving)
 
 
 def snake(cal):
@@ -259,45 +419,7 @@ def snake(cal):
             icon.set('transform', f'translate({x} {y})')
             tiles[complex(x, y)] = icon
 
-    # Sweep the upper and lower halves in opposite directions, weaving within weeks.
-    route = [complex(42, 99)]
-    for upper in (True, False):
-        xs = sorted({p.real for p in tiles if (p.imag < 105) == upper}, reverse=not upper)
-        for i, x in enumerate(xs):
-            column = [p for p in tiles if p.real == x and (p.imag < 105) == upper]
-            route.extend(sorted(column, key=lambda z: z.imag, reverse=bool(i % 2)))
-        if not xs:
-            route.append(complex(520, 72 if upper else 135))
-        if upper:
-            route.append(complex(1016, 99))
-    path, lengths, distance = track(route)
-    s.find(".//*[@id='track']").set('d', path)
-    # Keep body segment spacing consistent as the path grows. The original
-    # three heads are 6.8 seconds apart on a 30-second reference clock.
-    duration = distance / 86
-    for motion in moving.iter(f'{{{SVG}}}animateMotion'):
-        start = float(motion.get('begin')[:-1])
-        motion.set('begin', f'{start*duration/30:.6f}s')
-        motion.set('dur', f'{duration:.6f}s')
-    for p, icon in tiles.items():
-        phase = (lengths[p]/distance - 13.97138/30) % 1
-        # Start each tile cycle at the first snake's arrival. Reset after
-        # its tail passes, then repeat for the other two snakes.
-        times = [0]
-        values = [1]
-        for head in (0, 6.8/30, 13.6/30):
-            if head:
-                times.append(head)
-                values.append(1)
-            times.extend([head+.001, head+.091, head+.112])
-            values.extend([0, 0, 1])
-        times.append(1)
-        values.append(1)
-        add(icon, 'animate', attributeName='opacity',
-            keyTimes=';'.join(f'{t:.6f}' for t in times), values=';'.join(map(str, values)),
-            dur=f'{duration:.6f}s', begin=f'{(phase-1)*duration:.6f}s', repeatCount='indefinite')
-        s.append(icon)
-    s.append(moving)
+    choreography(s, moving, tiles)
     return s
 
 
