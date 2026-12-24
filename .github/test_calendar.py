@@ -6,6 +6,7 @@ from unittest.mock import patch
 from xml.etree import ElementTree as ET
 
 from galaxy import CENTER, layout
+from insights import history_chart, insights, languages
 from link_graphics import update
 from render import Calendar, Day, SERPENTS, galaxies, profile, render, route, track
 from streak import stats
@@ -37,7 +38,8 @@ class StreakTest(unittest.TestCase):
         old = calendar_with(2025, {joined: 4})
         new = calendar_with(2026, {today: 7})
         with patch('render.fetch', side_effect=[(joined, new), (joined, old)]) as fetch, \
-                patch('render.render', return_value={}) as graphics:
+                patch('render.render', return_value={}) as graphics, \
+                patch('render.insights', return_value={}):
             card = ET.fromstring(profile(today)['streak.svg'])
             graphics.assert_called_once_with(new)
             self.assertEqual([c.args[0] for c in fetch.call_args_list], [2026, 2025])
@@ -49,8 +51,57 @@ class StreakTest(unittest.TestCase):
         readme = (Path(__file__).resolve().parents[1] / 'README.md').read_text(encoding='utf-8')
         updated = update(update(readme, 'a'*40), 'b'*40)
         self.assertNotIn('streak-stats.demolab.com', updated)
-        for name in ('activity', 'vortex', 'atlas', 'streak'):
+        for name in ('activity', 'vortex', 'atlas', 'streak', 'radar', 'code', 'history'):
             self.assertIn('b'*40 + '/' + name + '.svg', updated)
+
+
+class InsightsTest(unittest.TestCase):
+    @staticmethod
+    def project(name, sizes, fork=False):
+        return {'name': name, 'isFork': fork, 'stargazerCount': 1,
+                'languages': {'totalSize': sum(sizes.values()),
+                              'edges': [{'size': v, 'node': {'name': k}} for k, v in sizes.items()]}}
+
+    def test_languages_balance_projects_and_exclude_forks_and_profile(self):
+        repos = [self.project('one', {'Go': 10000}), self.project('two', {'C': 3, 'Go': 1}),
+                 self.project('upstream', {'Rust': 700}, True), self.project('empty', {}),
+                 self.project('masonhare', {'Python': 200})]
+        self.assertEqual(languages(repos), (2, [('Go', 625), ('C', 375)]))
+        self.assertEqual(languages(repos[2:]), (0, []))
+        _, many = languages([self.project('many', {str(i): i for i in range(1, 16)})])
+        self.assertEqual(len(many), 8)
+        self.assertEqual(many[-1][0], 'Other')
+        self.assertEqual(sum(v for _, v in many), 1000)
+
+    def test_tape_across_years_including_a_54_week_leap_year(self):
+        today = date(2028, 12, 29)
+        old = calendar_with(2027, {date(2027, 1, 1): 9, date(2027, 12, 31): 7})
+        new = calendar_with(2028, {date(2028, 2, 29): 5, today: 8})
+        svg = history_chart([old, new], today)
+        dots = {el.get('data-period'): int(el.get('data-count')) for el in svg.iter() if 'data-period' in el.attrib}
+        self.assertEqual(sum(v for k, v in dots.items() if ' W' in k), 29)
+        self.assertEqual(len([k for k in dots if ' W' not in k]), 365)
+        self.assertEqual(sum(v for k, v in dots.items() if ' W' not in k), 20)
+        self.assertEqual(dots['2028-02-29'], 5)
+        self.assertIn('2028 W54', dots)
+
+    def test_public_repo_paging_and_motion_fallback(self):
+        def query(q, args):
+            self.assertIn('privacy:PUBLIC', q)
+            more = args['cursor'] is None
+            project = self.project('a' if more else 'b', {'C': 50})
+            return {'repositories': {'nodes': [project],
+                    'pageInfo': {'hasNextPage': more, 'endCursor': 'page2'}}}
+
+        cal = calendar_with(2028, {})
+        cal.work = {'Commit': 3, 'PullRequest': 1}
+        images = insights([cal], date(2028, 1, 1), query)
+        self.assertIn(b'Public repos 2', images['radar.svg'])
+        self.assertIn(b'Stars earned 2', images['radar.svg'])
+        self.assertIn(b'C 100.0%', images['code.svg'])
+        for data in images.values():
+            self.assertIn(b'prefers-reduced-motion', data)
+            self.assertIsNone(ET.fromstring(data).find('.//{*}script'))
 
 
 class CalendarTest(unittest.TestCase):

@@ -1,35 +1,61 @@
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=masonhare&amp;label=Visitors&amp;color=087E85&amp;style=for-the-badge" alt="Visitors">
-</p>
+[![My GitHub contribution calendar turns into a spiral galaxy · AI and Full-Stack Software Engineering · Machine Learning and Backend Systems](https://raw.githubusercontent.com/masonhare/masonhare/e4173b7cbcf4c106b809e2f18e57a6fbca7111a8/vortex.svg)](https://raw.githubusercontent.com/masonhare/masonhare/e4173b7cbcf4c106b809e2f18e57a6fbca7111a8/atlas.svg "Open the galaxy to hover or tap a day")
 
 <p align="center">
   <a href="https://masonhare.pages.dev/"><img src="./portfolio.svg" alt="Portfolio" height="32"></a>&nbsp;&nbsp;
-  <a href="https://www.linkedin.com/in/masonhare/"><img src="./linkedin.svg" alt="LinkedIn" height="32"></a>
+  <a href="https://www.linkedin.com/in/masonhare/"><img src="./linkedin.svg" alt="LinkedIn" height="32"></a>&nbsp;&nbsp;
+  <img src="https://komarev.com/ghpvc/?username=masonhare&amp;label=Visitors&amp;color=087E85&amp;style=for-the-badge" height="32" alt="Visitors">
 </p>
 
-[![My GitHub contribution calendar turns into a spiral galaxy · AI and Full-Stack Software Engineering · Machine Learning and Backend Systems](https://raw.githubusercontent.com/masonhare/masonhare/e4173b7cbcf4c106b809e2f18e57a6fbca7111a8/vortex.svg)](https://raw.githubusercontent.com/masonhare/masonhare/e4173b7cbcf4c106b809e2f18e57a6fbca7111a8/atlas.svg "Open the galaxy to hover or tap a day")
+## Hi, I'm Mason Hare
 
-## Hi, I'm Mason
+I study computer science at California State University, Northridge, and graduate in May 2027. I build full-stack applications and train reinforcement learning agents. Lately I've been working on two questions. When should a traffic light change? And when does a change in network traffic deserve a closer look?
 
-I'm a computer science student at California State University, Northridge, graduating in May 2027. I build full-stack applications and work on reinforcement learning.
+### [StopGuardian](https://github.com/masonhare/StopGuardian) · Adaptive traffic signals
 
-I trained a Rainbow DQN agent in PyTorch to decide when to change traffic lights at a simulated intersection. I ran 150 tuning trials and analyzed over 200,000 interactions. In the SUMO simulation, queues averaged 40–45 vehicles with fixed timers. With my agent, typical averages ranged from 25 vehicles to the low 30s.
+[![Illustration of a four-way intersection. Rainbow DQN uses queues and the current light to decide whether to hold or advance the signal.](./intersection.svg)](https://github.com/masonhare/StopGuardian#demo)
 
-### What I'm building
+I trained a Rainbow DQN agent in PyTorch, ran **150 tuning trials** and analyzed **over 200,000 interactions**. In my SUMO simulations, queues averaged 40–45 vehicles with fixed timers. With the agent, typical averages ranged from 25 vehicles to the low 30s.
 
-**Sentinel · Network monitoring for Windows** · [Watch the demo](https://www.youtube.com/watch?v=sXkkG8rERyQ)
+[Run the demo](https://github.com/masonhare/StopGuardian#demo) · [Compare queue lengths](https://github.com/masonhare/StopGuardian/tree/main/results/demo/combined) · [See the model architecture](https://github.com/masonhare/StopGuardian#rainbow-dqn-architecture)
 
-My senior project team and I are building Sentinel to help IT teams investigate unusual network activity. If a laptop suddenly uploads more data than usual, a technician can see where the traffic went and compare the spike with that laptop's own history.
+### Sentinel · Network monitoring for Windows
 
-I built REST APIs in Go and a React dashboard in TypeScript so technicians can trace each finding back to traffic records in SQLite. Sentinel uses the median and 95th percentile of each device's traffic to establish its baseline. I integrated Gemini to explain flagged activity using the same evidence technicians can review and export in an audit report.
+My senior project team and I are building Sentinel so IT teams can investigate unusual traffic. A technician can open a finding, compare a device's activity with its own history and trace the change back to the underlying records.
 
-### Open source
+I built the Go REST APIs and the React and TypeScript dashboard that connect findings to traffic records in SQLite. I also integrated Gemini to explain flagged activity using the same evidence a technician can review and export. [Watch the demo](https://www.youtube.com/watch?v=sXkkG8rERyQ)
 
-I contributed [multiple merged fixes](https://github.com/dreamshiftdev/dreamshift/pulls?q=is%3Apr+is%3Amerged+author%3Amasonhare) to [Dreamshift](https://github.com/dreamshiftdev/dreamshift), a self-hosted AI assistant.
+### Open source · [Dreamshift](https://github.com/dreamshiftdev/dreamshift)
 
-I [changed the scheduler](https://github.com/dreamshiftdev/dreamshift/pull/4826) so a queued repair can’t restart a job someone paused manually. Jobs paused automatically after repeated failures can still recover.
+Two of my [merged fixes](https://github.com/dreamshiftdev/dreamshift/pulls?q=is%3Apr+is%3Amerged+author%3Amasonhare) for this self-hosted AI assistant address what happens when a task gets interrupted.
 
-I also [updated the agent loop](https://github.com/dreamshiftdev/dreamshift/pull/3862) to retry interrupted responses before saving partial text or executing an incomplete tool call.
+- **[Scheduled jobs](https://github.com/dreamshiftdev/dreamshift/pull/4826)** · A queued repair now respects a manual pause. Jobs paused automatically after repeated failures can still recover.
+- **[Agent responses](https://github.com/dreamshiftdev/dreamshift/pull/3862)** · The agent retries interrupted responses before it saves partial text or executes an incomplete tool call.
+
+## GitHub activity
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/masonhare/masonhare/e4173b7cbcf4c106b809e2f18e57a6fbca7111a8/streak.svg" alt="Contributions this year and all time, current streak and longest streak">
+</p>
+
+<p align="center">
+  <img src="./radar.svg" width="414" alt="Activity radar showing commits, pull requests, reviews, issues, stars earned and public repositories">
+  <img src="./code.svg" width="414" alt="Language percentages averaged across my public projects">
+</p>
+
+![Weekly contributions by calendar year and daily activity over the last 365 days](./history.svg)
+
+<details>
+<summary>How I calculate these charts</summary>
+
+- The galaxy and snake show the current calendar year. Open the galaxy to explore individual days.
+- The history chart totals each year separately. The lower grid covers the last 365 days. Larger, warmer dots mean more activity.
+- The streaks count consecutive days across year boundaries. Today's streak stays active through the end of the day in Pacific time.
+- The radar uses a logarithmic scale. It combines public contribution categories with current public repository and star counts. Calendar totals also include anonymized private contributions.
+- For languages, I calculate the percentage of code bytes in each language per project, then average those percentages. Each public project has equal weight. I exclude forks, this profile and repositories without language data.
+
+[View the chart generator](./.github/insights.py) · [See the latest refresh](https://github.com/masonhare/masonhare/actions/workflows/calendar.yml)
+
+</details>
 
 ### Tools I use
 
@@ -53,12 +79,6 @@ I also [updated the agent loop](https://github.com/dreamshiftdev/dreamshift/pull
 
 <img height="32" src="./data.svg" alt="NumPy, pandas, SUMO, TraCI, Wireshark, Npcap">
 
-### My Stats
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/masonhare/masonhare/e4173b7cbcf4c106b809e2f18e57a6fbca7111a8/streak.svg" alt="GitHub contributions, current streak and longest streak">
-</p>
-
-### GitHub Contribution Snake
+### Contribution snake
 
 ![Three snakes follow my GitHub contributions this calendar year](https://raw.githubusercontent.com/masonhare/masonhare/e4173b7cbcf4c106b809e2f18e57a6fbca7111a8/activity.svg)

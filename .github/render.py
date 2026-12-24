@@ -12,6 +12,7 @@ from pathlib import Path
 
 from galaxy import add, configure, frames, layout, star as draw_star
 from streak import streak_card
+from insights import insights
 
 ART = Path(__file__).parent / 'art'
 SVG = 'http://www.w3.org/2000/svg'
@@ -32,12 +33,28 @@ class Day:
         return f'{self.count} contribution' + ('' if self.count == 1 else 's')
 
 
+def graphql(query, args):
+    req = urllib.request.Request('https://api.github.com/graphql',
+        data=json.dumps({'query': query, 'variables': args}).encode(),
+        headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
+                 'Content-Type': 'application/json', 'User-Agent': 'masonhare-calendar'})
+    with urllib.request.urlopen(req, timeout=30) as response:
+        result = json.load(response)
+    if result.get('errors'):
+        raise RuntimeError(result['errors'][0]['message'])
+    return result['data']['user']
+
+
 def fetch(year):
     query = """
     query($from: DateTime!, $to: DateTime!) {
       user(login: "masonhare") {
         createdAt
         contributionsCollection(from: $from, to: $to) {
+          totalCommitContributions
+          totalIssueContributions
+          totalPullRequestContributions
+          totalPullRequestReviewContributions
           contributionCalendar {
             totalContributions
             weeks { contributionDays { date contributionCount contributionLevel } }
@@ -47,22 +64,18 @@ def fetch(year):
     }
     """
     args = {'from': f'{year}-01-01T00:00:00Z', 'to': f'{year}-12-31T23:59:59Z'}
-    req = urllib.request.Request('https://api.github.com/graphql',
-        data=json.dumps({'query': query, 'variables': args}).encode(),
-        headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
-                 'Content-Type': 'application/json', 'User-Agent': 'masonhare-calendar'})
-    with urllib.request.urlopen(req, timeout=30) as response:
-        result = json.load(response)
-    if result.get('errors'):
-        raise RuntimeError(result['errors'][0]['message'])
-    user = result['data']['user']
-    calendar = user['contributionsCollection']['contributionCalendar']
+    user = graphql(query, args)
+    collection = user['contributionsCollection']
+    calendar = collection['contributionCalendar']
     days = [Day(date.fromisoformat(d['date']), d['contributionCount'],
                 LEVELS.index(d['contributionLevel']))
             for w in calendar['weeks'] for d in w['contributionDays']]
     if sum(d.count for d in days) != calendar['totalContributions']:
         raise ValueError('Daily counts disagree with GitHub total')
-    return date.fromisoformat(user['createdAt'][:10]), Calendar(year, days)
+    cal = Calendar(year, days)
+    cal.work = {key: collection[f'total{key}Contributions']
+                for key in ('Commit', 'Issue', 'PullRequest', 'PullRequestReview')}
+    return date.fromisoformat(user['createdAt'][:10]), cal
 
 
 class Calendar:
@@ -430,6 +443,7 @@ def profile(today):
     print(calendar.headline, calendar.active, 'active days,', calendar.weeks, 'weeks')
     images = render(calendar)
     images['streak.svg'] = streak_card(history, joined, today)
+    images.update(insights(history, today, graphql))
     return images
 
 

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="876" height="232" viewBox="0 0 876 232" role="img" aria-labelledby="title desc">
+  <title id="title">StopGuardian · How the traffic signal controller works</title>
+  <desc id="desc">Illustration of cars waiting at a four-way intersection. The agent observes the queues and signal phase, then chooses to hold or advance the signal. SUMO simulates the response.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#102039"/><stop offset="1" stop-color="#080f1e"/></linearGradient>
+    <pattern id="block" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r=".85" fill="#71aac5" opacity=".23"/></pattern>
+    <clipPath id="map"><rect x="1" y="1" width="344" height="230" rx="13"/></clipPath>
+    <g id="street">
+      <path d="M-180 0H-32" stroke="#8da1b7" stroke-dasharray="9 7" stroke-width="1.4"/>
+      <path d="M-180 -27H-38Q-27 -27 -27 -38V-180" fill="none" stroke="#536b82" stroke-width="2"/>
+      <path d="M-49 3v21" stroke="#9ebcd1" stroke-width="2"/>
+      <path d="M-38 -22v44" stroke="#88a1b4" stroke-width="9" stroke-dasharray="2 3" opacity=".68"/>
+    </g>
+    <g id="car">
+      <rect x="-11" y="-5.5" width="23" height="12" rx="4" fill="#020816" opacity=".7"/>
+      <rect x="-12" y="-6.5" width="23" height="12" rx="4" fill="currentColor"/>
+      <path d="M-8 -5H6L8 -3V3L6 4H-8Z" fill="#173752"/>
+      <rect x="-5" y="-5.4" width="9" height="10" rx="2" fill="currentColor"/>
+      <path d="M10 -4v2M10 1v2" stroke="#fff" stroke-width="2"/>
+      <path d="M-11 -4v2M-11 1v2" stroke="#ff7764" stroke-width="2"/>
+    </g>
+    <g id="queue">
+      <use href="#car" color="#64ebd0"/>
+      <use href="#car" x="-33" color="#79bfff"/>
+      <use href="#car" x="-66" color="#ffcf79"/>
+    </g>
+    <g id="signal">
+      <rect x="-55" y="30" width="21" height="21" rx="7" fill="#071121" stroke="#49637e"/>
+      <circle cx="-44.5" cy="40.5" r="9" opacity=".26"/>
+      <circle cx="-44.5" cy="40.5" r="5"/>
+    </g>
+    <g id="park">
+      <rect x="36" y="36" width="118" height="62" rx="8" fill="#122e38" stroke="#214754"/>
+      <path d="M46 88L95 46H145M96 46V88" fill="none" stroke="#2e555a" stroke-width="3"/>
+      <g fill="#286155"><circle cx="54" cy="55" r="8"/><circle cx="68" cy="53" r="6"/><circle cx="80" cy="82" r="7"/></g>
+      <rect x="108" y="57" width="33" height="28" rx="5" fill="#254557" stroke="#375e6e"/>
+    </g>
+  </defs>
+  <style>
+    text{font-family:'Segoe UI',Arial,sans-serif;fill:#edf5ff}
+    .copy{fill:#b3c6de;font-size:15px}
+    .tag{fill:#61efd0;font:600 13px Consolas,monospace;letter-spacing:1.5px}
+    @keyframes drive{
+      0%,100%{transform:translateX(-64px)}
+      37%{transform:translateX(283px);visibility:visible}
+      38%{transform:translateX(283px);visibility:hidden}
+      39%{transform:translateX(-215px);visibility:hidden}
+      40%{transform:translateX(-215px);visibility:visible;animation-timing-function:ease-out}
+      78%{transform:translateX(-64px)}
+    }
+    @keyframes lights{0%{fill:#58f3bf}29%{fill:#ffd273}39%,100%{fill:#ff766e}}
+    .cars{animation:drive 12s cubic-bezier(.44,0,.68,.76) infinite;transform:translateX(-64px)}
+    .lights{fill:#ff766e;animation:lights 12s step-end infinite}
+    .vertical{animation-delay:-6s}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important}.vertical.lights{fill:#58f3bf}}
+  </style>
+  <rect width="875" height="231" x=".5" y=".5" rx="14" fill="url(#bg)" stroke="#2b415a"/>
+  <rect x="1" y="1" width="874" height="230" rx="14" fill="url(#block)"/>
+  <g clip-path="url(#map)">
+    <g transform="translate(173 116)">
+      <path d="M-180 0H180M0 -130V130" stroke="#1c3147" stroke-width="54"/>
+      <use href="#park"/><use href="#park" transform="rotate(180)"/>
+      <use href="#park" transform="scale(1 -1)"/><use href="#park" transform="scale(-1 1)"/>
+      <use href="#street"/><use href="#street" transform="rotate(90)"/>
+      <use href="#street" transform="rotate(180)"/><use href="#street" transform="rotate(270)"/>
+      <g class="lights"><use href="#signal"/><use href="#signal" transform="rotate(180)"/></g>
+      <g class="lights vertical"><use href="#signal" transform="rotate(90)"/><use href="#signal" transform="rotate(270)"/></g>
+      <g transform="translate(0 14)"><use href="#queue" class="cars"/></g>
+      <g transform="rotate(180) translate(0 14)"><use href="#queue" class="cars"/></g>
+      <g transform="rotate(90) translate(0 14)"><use href="#queue" class="cars vertical"/></g>
+      <g transform="rotate(270) translate(0 14)"><use href="#queue" class="cars vertical"/></g>
+    </g>
+  </g>
+  <path stroke="#324c68" d="M346 0V232"/>
+  <text x="377" y="36" class="tag">STOPGUARDIAN  /  SUMO SIMULATION</text>
+  <text x="377" y="71" font-size="23" font-weight="700">When should the light change?</text>
+  <path d="M385 103V193" stroke="#36536b" stroke-width="2"/>
+  <g fill="#61efd0" stroke="#102039" stroke-width="3">
+    <circle cx="385" cy="106" r="6"/><circle cx="385" cy="149" r="6" fill="#ffd078"/><circle cx="385" cy="192" r="6" fill="#7acaff"/>
+  </g>
+  <text x="407" y="111" class="copy">Read the queue lengths and current signal phase.</text>
+  <text x="407" y="154" class="copy">Rainbow DQN chooses to hold or advance the phase.</text>
+  <text x="407" y="197" class="copy">Measure how the queues change in the next step.</text>
+</svg>

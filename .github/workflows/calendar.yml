@@ -30,7 +30,7 @@ jobs:
         run: python3 .github/render.py
       - name: Publish changed graphics together
         run: |
-          git add -- activity.svg atlas.svg vortex.svg streak.svg
+          git add -- activity.svg atlas.svg vortex.svg streak.svg radar.svg code.svg history.svg
           if git diff --cached --quiet; then
             echo "Calendar already up to date."
             exit 0
