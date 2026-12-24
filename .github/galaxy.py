@@ -38,43 +38,40 @@ class Orbit:
 
     @property
     def speed(self):
-        return .062 / math.sqrt(1 + (self.radius / 119)**2)
+        # Faster inner turns gently wind up the spiral during the reveal.
+        return .058 - .000105 * (self.radius - 75)
+
+    def wave(self, t):
+        return (self.radius - 75) * .061 - (t - 60) * .305
 
     def project(self, t=60, atlas=False):
         a = self.angle + (t - 60) * self.speed
+        # A travelling radial oscillation keeps opposite arms in phase.
+        radius = self.radius + 6 * math.sin(self.wave(t))
         depth = math.sin(a)
-        x = self.radius * math.cos(a)
+        x = radius * math.cos(a)
         tilt, compression = plane(t, atlas)
-        y = self.radius * depth * compression
+        y = radius * depth * compression
         cx, cy = ATLAS if atlas else CENTER
         return (round(cx + x*math.cos(tilt) - y*math.sin(tilt), 2),
                 round(cy + x*math.sin(tilt) + y*math.cos(tilt), 2), depth)
 
-    def spacing_score(self, other):
-        # Approximate spacing for candidate selection at the mean inclination.
-        delta = abs(math.remainder(self.angle - other.angle, math.tau))
-        delta = max(0, delta - 20 * abs(self.speed - other.speed))
-        return math.hypot(self.radius - other.radius,
-                          2*math.sqrt(self.radius*other.radius)*math.sin(delta/2)) * .442
-
 
 def layout(n):
-    """Prefer the luminous arms, widening into the disk as the year fills."""
-    rng = random.Random(821)
+    """Grow opposing logarithmic spirals without moving earlier active days."""
     orbits = []
+    slots = 27
+    # Seven pairs of arms hold up to 378 days. Visit every third pair
+    # so the next layer starts in open space between existing arms.
+    offset = math.pi * 3 / 7
     for i in range(n):
-        gap = min(21, 116 / math.sqrt(i+1))
-        best = -1
-        for k in range(40):
-            r = math.sqrt(rng.uniform(74**2, 221**2))
-            angle = spiral(r, i % ARMS) + rng.gauss(0, .065 + .025*k)
-            candidate = Orbit(r, angle)
-            space = min((candidate.spacing_score(p) for p in orbits), default=100)
-            if space > best:
-                best, chosen = space, candidate
-            if space >= gap:
-                break
-        orbits.append(chosen)
+        pair, arm = divmod(i, ARMS)
+        band, step = divmod(pair, slots)
+        # A stride coprime to the slot count fills every radius once per arm.
+        u = ((step * 10 + 13) % slots) / (slots - 1)
+        radius = 74 + 135 * u
+        angle = spiral(radius, arm) + .011*(radius-146) + band*offset
+        orbits.append(Orbit(radius, angle))
     # Measure spacing at the actual projected keyframes and in the interactive atlas.
     gaps = [100.] * n
     for t in [*range(41, 80, 2), None]:
@@ -91,6 +88,8 @@ def layout(n):
 
 def frames(i, orbit, x, y, scale):
     css = []
+    wake = []
+    heading = 0
     for t in range(25, 96, 2):
         f = min(1, (t - 25) / 16, (95 - t) / 16)
         f = f*f*(3 - 2*f)
@@ -99,9 +98,18 @@ def frames(i, orbit, x, y, scale):
         arc = 4*f*(1-f) * math.sin(orbit.angle)
         px = x + f*(sx-x) + 20*arc
         py = y + f*(sy-y) + 36*arc
-        size = 1 + f*(scale*(1 + .11*depth)-1)
+        crest = (.5 + .5*math.cos(orbit.wave(t)))**6
+        size = 1 + f*(scale*(.91 + .1*depth + .32*crest)-1)
         css.append(f'{t}%{{transform:translate({px:.2f}px,{py:.2f}px) scale({size:.3f})}}')
-    return f'@keyframes d{i}{{' + ''.join(css) + '}'
+        if 39 <= t <= 81:
+            # Project the recent orbit onto the tilted disk. Unwrap angles so
+            # the tapered streak never flips when it crosses +/-180 degrees.
+            bx, by, _ = orbit.project(t-2.6)
+            heading += math.remainder(math.atan2(sy-by, sx-bx) - heading, math.tau)
+            length = math.hypot(sx-bx, sy-by) / 20 if 39 < t < 81 else 0
+            wake.append(f'{t}%{{transform:rotate({heading:.3f}rad) scaleX({length:.3f})}}')
+    return (f'@keyframes d{i}{{' + ''.join(css) + '}' +
+            f'@keyframes w{i}{{' + ''.join(wake) + '}')
 
 
 def gradient(defs, name, stops):
@@ -122,6 +130,10 @@ def optics(defs):
 def star(group, count, kind, i):
     """Original four-point contribution stars with activity-sensitive light."""
     power = math.log1p(count)
+    if group.get('class') == 'light':
+        add(group, 'path', d='M0 -1 Q-9 -.5 -20 .85 Q-8 1 0 1Z',
+            fill=STARS[kind], opacity='.57', style=f'transform:scaleX(0);animation:w{i} 16s linear infinite')
+    group = add(group, 'g', transform='scale(.61)')
     glow = add(group, 'g', style=f'animation:pulse {3.2+i%9*.31:.2f}s ease-in-out -{i%11*.43:.2f}s infinite alternate')
     add(glow, 'circle', r=round(20+1.7*power, 2), fill='url(#aureole)')
     if count >= 10:

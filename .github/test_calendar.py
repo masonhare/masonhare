@@ -3,7 +3,7 @@ import unittest
 from datetime import date, timedelta
 from xml.etree import ElementTree as ET
 
-from galaxy import layout
+from galaxy import CENTER, layout
 from render import Calendar, Day, SERPENTS, galaxies, render, route, track
 
 
@@ -63,6 +63,21 @@ class CalendarTest(unittest.TestCase):
                 self.assertTrue(330 < x < 850 and 10 < y < 264)
                 for p in points[:i]:
                     self.assertGreaterEqual(math.dist((x, y), p)+.02, current[i][1])
+
+    def test_opposing_spirals_preserve_the_core_and_full_year_spacing(self):
+        positions = layout(366)
+        self.assertGreater(min(space for _, space in positions), 2.5)
+        for t in range(41, 81):
+            for (left, _), (right, _) in zip(positions[::2], positions[1::2]):
+                x, y, _ = left.project(t)
+                rx, ry, _ = right.project(t)
+                self.assertAlmostEqual(x+rx, 2*CENTER[0], delta=.02)
+                self.assertAlmostEqual(y+ry, 2*CENTER[1], delta=.02)
+                self.assertGreater(math.dist((x, y), CENTER), 20)
+                self.assertTrue(10 < y < 264)
+        inner, *_, outer = sorted((o for o, _ in positions[:54:2]), key=lambda o: o.radius)
+        self.assertGreater(inner.speed, outer.speed)
+        self.assertGreater(outer.angle - inner.angle, math.pi)
 
     def test_galaxy_tracks_busy_days_without_duplicate_stars(self):
         def build(count):

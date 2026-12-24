@@ -158,7 +158,7 @@ def galaxies(cal):
             orbit, space = positions[i]
             sx, sy, depth = orbit.project(atlas=True)
             # Reserve space for the largest apparent size on the near side.
-            size = min(.44 + .209*math.log1p(day.count), space/17.5)
+            size = min(.54 + .17*math.log1p(day.count), space/10.5)
             star = (sx, sy, min(10, round(.49*space, 2)))
             g = add(art, 'g', transform=f'translate({sx} {sy}) scale({size*(1+.11*depth):.3f})')
             draw_star(g, day.count, kind, i)
