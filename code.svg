@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="328" viewBox="0 0 430 328" role="img" aria-labelledby="title desc"><title id="title">Languages</title>
+<desc id="desc">Python 25.0%, C++ 24.5%, PHP 19.5%, JavaScript 17.2%, EJS 5.0%, CSS 4.5%, PowerShell 3.5%, Other 0.8%</desc>
+<style>
+text{font-family:'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+.mono{font-family:Consolas,'Liberation Mono',monospace}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes draw{0%,6%{stroke-dashoffset:1}32%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+@keyframes grow{0%,5%{transform:scaleX(.02)}34%,100%{transform:scaleX(1)}}
+@keyframes pulse{0%,28%,100%{opacity:.07}12%{opacity:.85}}
+@keyframes pass{0%{transform:translateX(-40px)}85%,100%{transform:translateX(910px)}}
+.sweep{animation:spin 10s linear infinite}
+.trace{stroke-dasharray:1 1;animation:draw 10s ease-in-out infinite}
+.bar{animation:grow 10s cubic-bezier(.22,.65,.3,1) infinite}
+.halo{opacity:.12;animation:pulse 6s ease-in-out infinite}
+.cursor{animation:pass 12s linear infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.cursor,.sweep{display:none}}
+</style>
+<defs><linearGradient id="night" x2="90%" y2="100%"><stop offset="0" stop-color="#0e1c31" />
+<stop offset="1" stop-color="#080f1e" />
+</linearGradient>
+<linearGradient id="aqua" x2="90%" y2="100%"><stop offset="0" stop-color="#56edcd" />
+<stop offset="1" stop-color="#458bf2" />
+</linearGradient>
+<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="0.65" fill="#7dbbff" opacity=".19" />
+</pattern>
+</defs>
+<rect x="0.5" y="0.5" width="429" height="327" rx="14" fill="url(#night)" stroke="#293d55" />
+<rect x="1" y="1" width="428" height="326" rx="14" fill="url(#dots)" />
+<path d="M21 16l2.4 7L30 25l-6.6 2L21 34l-2.4-7L12 25l6.6-2Z" fill="#61efd0" />
+<text x="37" y="31" text-anchor="start" font-size="18" font-weight="650" fill="#edf5ff">Languages</text>
+<text x="411" y="30" text-anchor="end" font-size="11" font-weight="600" fill="#61efd0" class="mono">4 PUBLIC PROJECTS</text>
+<rect x="20" y="52" width="97.5" height="14" rx="2" fill="#61efd0" stroke="#0c192c" stroke-width="1" />
+<rect x="20" y="85" width="9" height="9" rx="3" fill="#61efd0" />
+<text x="38" y="94" text-anchor="start" font-size="14" font-weight="500" fill="#edf5ff">Python</text>
+<g transform="translate(168 87)"><rect width="168" height="6" rx="3" fill="#20344c" />
+<rect width="168.0" height="6" rx="3" fill="#61efd0" style="animation-delay:0.00s;animation-fill-mode:backwards" class="bar" />
+</g>
+<text x="410" y="94" text-anchor="end" font-size="14" font-weight="600" fill="#61efd0" class="mono">25.0%</text>
+<rect x="117.5" y="52" width="95.55" height="14" rx="2" fill="#7acaff" stroke="#0c192c" stroke-width="1" />
+<rect x="20" y="112" width="9" height="9" rx="3" fill="#7acaff" />
+<text x="38" y="121" text-anchor="start" font-size="14" font-weight="500" fill="#edf5ff">C++</text>
+<g transform="translate(168 114)"><rect width="168" height="6" rx="3" fill="#20344c" />
+<rect width="164.64" height="6" rx="3" fill="#7acaff" style="animation-delay:0.13s;animation-fill-mode:backwards" class="bar" />
+</g>
+<text x="410" y="121" text-anchor="end" font-size="14" font-weight="600" fill="#7acaff" class="mono">24.5%</text>
+<rect x="213.05" y="52" width="76.05" height="14" rx="2" fill="#ffd078" stroke="#0c192c" stroke-width="1" />
+<rect x="20" y="139" width="9" height="9" rx="3" fill="#ffd078" />
+<text x="38" y="148" text-anchor="start" font-size="14" font-weight="500" fill="#edf5ff">PHP</text>
+<g transform="translate(168 141)"><rect width="168" height="6" rx="3" fill="#20344c" />
+<rect width="131.04" height="6" rx="3" fill="#ffd078" style="animation-delay:0.26s;animation-fill-mode:backwards" class="bar" />
+</g>
+<text x="410" y="148" text-anchor="end" font-size="14" font-weight="600" fill="#ffd078" class="mono">19.5%</text>
+<rect x="289.1" y="52" width="67.08" height="14" rx="2" fill="#ba9aff" stroke="#0c192c" stroke-width="1" />
+<rect x="20" y="166" width="9" height="9" rx="3" fill="#ba9aff" />
+<text x="38" y="175" text-anchor="start" font-size="14" font-weight="500" fill="#edf5ff">JavaScript</text>
+<g transform="translate(168 168)"><rect width="168" height="6" rx="3" fill="#20344c" />
+<rect width="115.58" height="6" rx="3" fill="#ba9aff" style="animation-delay:0.39s;animation-fill-mode:backwards" class="bar" />
+</g>
+<text x="410" y="175" text-anchor="end" font-size="14" font-weight="600" fill="#ba9aff" class="mono">17.2%</text>
+<rect x="356.18" y="52" width="19.5" height="14" rx="2" fill="#fa8d94" stroke="#0c192c" stroke-width="1" />
+<rect x="20" y="193" width="9" height="9" rx="3" fill="#fa8d94" />
+<text x="38" y="202" text-anchor="start" font-size="14" font-weight="500" fill="#edf5ff">EJS</text>
+<g transform="translate(168 195)"><rect width="168" height="6" rx="3" fill="#20344c" />
+<rect width="33.6" height="6" rx="3" fill="#fa8d94" style="animation-delay:0.52s;animation-fill-mode:backwards" class="bar" />
+</g>
+<text x="410" y="202" text-anchor="end" font-size="14" font-weight="600" fill="#fa8d94" class="mono">5.0%</text>
+<rect x="375.68" y="52" width="17.55" height="14" rx="2" fill="#4da1ec" stroke="#0c192c" stroke-width="1" />
+<rect x="20" y="220" width="9" height="9" rx="3" fill="#4da1ec" />
+<text x="38" y="229" text-anchor="start" font-size="14" font-weight="500" fill="#edf5ff">CSS</text>
+<g transform="translate(168 222)"><rect width="168" height="6" rx="3" fill="#20344c" />
+<rect width="30.24" height="6" rx="3" fill="#4da1ec" style="animation-delay:0.65s;animation-fill-mode:backwards" class="bar" />
+</g>
+<text x="410" y="229" text-anchor="end" font-size="14" font-weight="600" fill="#4da1ec" class="mono">4.5%</text>
+<rect x="393.23" y="52" width="13.65" height="14" rx="2" fill="#e596d5" stroke="#0c192c" stroke-width="1" />
+<rect x="20" y="247" width="9" height="9" rx="3" fill="#e596d5" />
+<text x="38" y="256" text-anchor="start" font-size="14" font-weight="500" fill="#edf5ff">PowerShell</text>
+<g transform="translate(168 249)"><rect width="168" height="6" rx="3" fill="#20344c" />
+<rect width="23.52" height="6" rx="3" fill="#e596d5" style="animation-delay:0.78s;animation-fill-mode:backwards" class="bar" />
+</g>
+<text x="410" y="256" text-anchor="end" font-size="14" font-weight="600" fill="#e596d5" class="mono">3.5%</text>
+<rect x="406.88" y="52" width="3.12" height="14" rx="2" fill="#869ab4" stroke="#0c192c" stroke-width="1" />
+<rect x="20" y="274" width="9" height="9" rx="3" fill="#869ab4" />
+<text x="38" y="283" text-anchor="start" font-size="14" font-weight="500" fill="#edf5ff">Other</text>
+<g transform="translate(168 276)"><rect width="168" height="6" rx="3" fill="#20344c" />
+<rect width="5.38" height="6" rx="3" fill="#869ab4" style="animation-delay:0.91s;animation-fill-mode:backwards" class="bar" />
+</g>
+<text x="410" y="283" text-anchor="end" font-size="14" font-weight="600" fill="#869ab4" class="mono">0.8%</text>
+<text x="20" y="313" text-anchor="start" font-size="12" font-weight="400" fill="#a1b6cf">Average byte share per project  ·  Forks excluded</text>
+</svg>

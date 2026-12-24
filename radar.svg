@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="328" viewBox="0 0 430 328" role="img" aria-labelledby="title desc"><title id="title">GitHub activity</title>
+<desc id="desc">Commits 171, Pull requests 6, Reviews 0, Issues 7, Stars earned 0, Public repos 6</desc>
+<style>
+text{font-family:'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+.mono{font-family:Consolas,'Liberation Mono',monospace}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes draw{0%,6%{stroke-dashoffset:1}32%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+@keyframes grow{0%,5%{transform:scaleX(.02)}34%,100%{transform:scaleX(1)}}
+@keyframes pulse{0%,28%,100%{opacity:.07}12%{opacity:.85}}
+@keyframes pass{0%{transform:translateX(-40px)}85%,100%{transform:translateX(910px)}}
+.sweep{animation:spin 10s linear infinite}
+.trace{stroke-dasharray:1 1;animation:draw 10s ease-in-out infinite}
+.bar{animation:grow 10s cubic-bezier(.22,.65,.3,1) infinite}
+.halo{opacity:.12;animation:pulse 6s ease-in-out infinite}
+.cursor{animation:pass 12s linear infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.cursor,.sweep{display:none}}
+</style>
+<defs><linearGradient id="night" x2="90%" y2="100%"><stop offset="0" stop-color="#0e1c31" />
+<stop offset="1" stop-color="#080f1e" />
+</linearGradient>
+<linearGradient id="aqua" x2="90%" y2="100%"><stop offset="0" stop-color="#56edcd" />
+<stop offset="1" stop-color="#458bf2" />
+</linearGradient>
+<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="0.65" fill="#7dbbff" opacity=".19" />
+</pattern>
+</defs>
+<rect x="0.5" y="0.5" width="429" height="327" rx="14" fill="url(#night)" stroke="#293d55" />
+<rect x="1" y="1" width="428" height="326" rx="14" fill="url(#dots)" />
+<path d="M21 16l2.4 7L30 25l-6.6 2L21 34l-2.4-7L12 25l6.6-2Z" fill="#61efd0" />
+<text x="37" y="31" text-anchor="start" font-size="18" font-weight="650" fill="#edf5ff">GitHub activity</text>
+<text x="411" y="30" text-anchor="end" font-size="11" font-weight="600" fill="#61efd0" class="mono">SINCE 2024</text>
+<g transform="translate(215 166)"><polygon points="0.0,-21.0 18.19,-10.5 18.19,10.5 0.0,21.0 -18.19,10.5 -18.19,-10.5" fill="none" stroke="#344c68" />
+<polygon points="0.0,-42.0 36.37,-21.0 36.37,21.0 0.0,42.0 -36.37,21.0 -36.37,-21.0" fill="none" stroke="#344c68" />
+<polygon points="0.0,-63.0 54.56,-31.5 54.56,31.5 0.0,63.0 -54.56,31.5 -54.56,-31.5" fill="none" stroke="#344c68" />
+<polygon points="0.0,-84.0 72.75,-42.0 72.75,42.0 0.0,84.0 -72.75,42.0 -72.75,-42.0" fill="none" stroke="#344c68" />
+<path d="M0 0L0.0 -84.0" stroke="#344c68" />
+<path d="M0 0L72.75 -42.0" stroke="#344c68" />
+<path d="M0 0L72.75 42.0" stroke="#344c68" />
+<path d="M0 0L0.0 84.0" stroke="#344c68" />
+<path d="M0 0L-72.75 42.0" stroke="#344c68" />
+<path d="M0 0L-72.75 -42.0" stroke="#344c68" />
+<path d="M0.0 -90.0L0.0 -94.0" stroke="#5682a6" />
+<path d="M9.41 -89.51L9.51 -90.5" stroke="#5682a6" />
+<path d="M18.71 -88.03L18.92 -89.01" stroke="#5682a6" />
+<path d="M27.81 -85.6L28.12 -86.55" stroke="#5682a6" />
+<path d="M36.61 -82.22L37.01 -83.13" stroke="#5682a6" />
+<path d="M45.0 -77.94L47.0 -81.41" stroke="#5682a6" />
+<path d="M52.9 -72.81L53.49 -73.62" stroke="#5682a6" />
+<path d="M60.22 -66.88L60.89 -67.63" stroke="#5682a6" />
+<path d="M66.88 -60.22L67.63 -60.89" stroke="#5682a6" />
+<path d="M72.81 -52.9L73.62 -53.49" stroke="#5682a6" />
+<path d="M77.94 -45.0L81.41 -47.0" stroke="#5682a6" />
+<path d="M82.22 -36.61L83.13 -37.01" stroke="#5682a6" />
+<path d="M85.6 -27.81L86.55 -28.12" stroke="#5682a6" />
+<path d="M88.03 -18.71L89.01 -18.92" stroke="#5682a6" />
+<path d="M89.51 -9.41L90.5 -9.51" stroke="#5682a6" />
+<path d="M90.0 -0.0L94.0 -0.0" stroke="#5682a6" />
+<path d="M89.51 9.41L90.5 9.51" stroke="#5682a6" />
+<path d="M88.03 18.71L89.01 18.92" stroke="#5682a6" />
+<path d="M85.6 27.81L86.55 28.12" stroke="#5682a6" />
+<path d="M82.22 36.61L83.13 37.01" stroke="#5682a6" />
+<path d="M77.94 45.0L81.41 47.0" stroke="#5682a6" />
+<path d="M72.81 52.9L73.62 53.49" stroke="#5682a6" />
+<path d="M66.88 60.22L67.63 60.89" stroke="#5682a6" />
+<path d="M60.22 66.88L60.89 67.63" stroke="#5682a6" />
+<path d="M52.9 72.81L53.49 73.62" stroke="#5682a6" />
+<path d="M45.0 77.94L47.0 81.41" stroke="#5682a6" />
+<path d="M36.61 82.22L37.01 83.13" stroke="#5682a6" />
+<path d="M27.81 85.6L28.12 86.55" stroke="#5682a6" />
+<path d="M18.71 88.03L18.92 89.01" stroke="#5682a6" />
+<path d="M9.41 89.51L9.51 90.5" stroke="#5682a6" />
+<path d="M0.0 90.0L0.0 94.0" stroke="#5682a6" />
+<path d="M-9.41 89.51L-9.51 90.5" stroke="#5682a6" />
+<path d="M-18.71 88.03L-18.92 89.01" stroke="#5682a6" />
+<path d="M-27.81 85.6L-28.12 86.55" stroke="#5682a6" />
+<path d="M-36.61 82.22L-37.01 83.13" stroke="#5682a6" />
+<path d="M-45.0 77.94L-47.0 81.41" stroke="#5682a6" />
+<path d="M-52.9 72.81L-53.49 73.62" stroke="#5682a6" />
+<path d="M-60.22 66.88L-60.89 67.63" stroke="#5682a6" />
+<path d="M-66.88 60.22L-67.63 60.89" stroke="#5682a6" />
+<path d="M-72.81 52.9L-73.62 53.49" stroke="#5682a6" />
+<path d="M-77.94 45.0L-81.41 47.0" stroke="#5682a6" />
+<path d="M-82.22 36.61L-83.13 37.01" stroke="#5682a6" />
+<path d="M-85.6 27.81L-86.55 28.12" stroke="#5682a6" />
+<path d="M-88.03 18.71L-89.01 18.92" stroke="#5682a6" />
+<path d="M-89.51 9.41L-90.5 9.51" stroke="#5682a6" />
+<path d="M-90.0 0.0L-94.0 0.0" stroke="#5682a6" />
+<path d="M-89.51 -9.41L-90.5 -9.51" stroke="#5682a6" />
+<path d="M-88.03 -18.71L-89.01 -18.92" stroke="#5682a6" />
+<path d="M-85.6 -27.81L-86.55 -28.12" stroke="#5682a6" />
+<path d="M-82.22 -36.61L-83.13 -37.01" stroke="#5682a6" />
+<path d="M-77.94 -45.0L-81.41 -47.0" stroke="#5682a6" />
+<path d="M-72.81 -52.9L-73.62 -53.49" stroke="#5682a6" />
+<path d="M-66.88 -60.22L-67.63 -60.89" stroke="#5682a6" />
+<path d="M-60.22 -66.88L-60.89 -67.63" stroke="#5682a6" />
+<path d="M-52.9 -72.81L-53.49 -73.62" stroke="#5682a6" />
+<path d="M-45.0 -77.94L-47.0 -81.41" stroke="#5682a6" />
+<path d="M-36.61 -82.22L-37.01 -83.13" stroke="#5682a6" />
+<path d="M-27.81 -85.6L-28.12 -86.55" stroke="#5682a6" />
+<path d="M-18.71 -88.03L-18.92 -89.01" stroke="#5682a6" />
+<path d="M-9.41 -89.51L-9.51 -90.5" stroke="#5682a6" />
+<g class="sweep"><path d="M0 0L0 -89A89 89 0 0 0 -8 -88.64Z" transform="rotate(0)" opacity="0.19" fill="#61efd0" />
+<path d="M0 0L0 -89A89 89 0 0 0 -8 -88.64Z" transform="rotate(-5)" opacity="0.168" fill="#61efd0" />
+<path d="M0 0L0 -89A89 89 0 0 0 -8 -88.64Z" transform="rotate(-10)" opacity="0.14600000000000002" fill="#61efd0" />
+<path d="M0 0L0 -89A89 89 0 0 0 -8 -88.64Z" transform="rotate(-15)" opacity="0.124" fill="#61efd0" />
+<path d="M0 0L0 -89A89 89 0 0 0 -8 -88.64Z" transform="rotate(-20)" opacity="0.10200000000000001" fill="#61efd0" />
+<path d="M0 0L0 -89A89 89 0 0 0 -8 -88.64Z" transform="rotate(-25)" opacity="0.08000000000000002" fill="#61efd0" />
+<path d="M0 0L0 -89A89 89 0 0 0 -8 -88.64Z" transform="rotate(-30)" opacity="0.057999999999999996" fill="#61efd0" />
+<path d="M0 0L0 -89A89 89 0 0 0 -8 -88.64Z" transform="rotate(-35)" opacity="0.036000000000000004" fill="#61efd0" />
+<path d="M0 0V-90" stroke="#61efd0" opacity=".65" />
+</g>
+<polygon points="0.0,-84.0 32.35,-18.68 7.79,4.5 0.0,39.3 -7.79,4.5 -32.35,-18.68" fill="url(#aqua)" fill-opacity=".32" stroke="#55bdc5" stroke-width="1.5" />
+<polygon points="0.0,-84.0 32.35,-18.68 7.79,4.5 0.0,39.3 -7.79,4.5 -32.35,-18.68" fill="none" stroke="#61efd0" stroke-width="2.3" pathLength="1" class="trace" />
+<circle cx="0.0" cy="-84.0" r="8" fill="#ffd078" style="animation-delay:-6s" class="halo" />
+<circle cx="0.0" cy="-84.0" r="4" fill="#ffd078" stroke="#0b1b2c" stroke-width="1.4" />
+<circle cx="32.35" cy="-18.68" r="8" fill="#ffd078" style="animation-delay:-5s" class="halo" />
+<circle cx="32.35" cy="-18.68" r="4" fill="#ffd078" stroke="#0b1b2c" stroke-width="1.4" />
+<circle cx="7.79" cy="4.5" r="8" fill="#ffd078" style="animation-delay:-4s" class="halo" />
+<circle cx="7.79" cy="4.5" r="4" fill="#ffd078" stroke="#0b1b2c" stroke-width="1.4" />
+<circle cx="0.0" cy="39.3" r="8" fill="#ffd078" style="animation-delay:-3s" class="halo" />
+<circle cx="0.0" cy="39.3" r="4" fill="#ffd078" stroke="#0b1b2c" stroke-width="1.4" />
+<circle cx="-7.79" cy="4.5" r="8" fill="#ffd078" style="animation-delay:-2s" class="halo" />
+<circle cx="-7.79" cy="4.5" r="4" fill="#ffd078" stroke="#0b1b2c" stroke-width="1.4" />
+<circle cx="-32.35" cy="-18.68" r="8" fill="#ffd078" style="animation-delay:-1s" class="halo" />
+<circle cx="-32.35" cy="-18.68" r="4" fill="#ffd078" stroke="#0b1b2c" stroke-width="1.4" />
+</g>
+<text x="215" y="51" text-anchor="middle" font-size="13" font-weight="400" fill="#c0d1e5">Commits</text>
+<text x="215" y="69" text-anchor="middle" font-size="16" font-weight="650" fill="#ffd078" class="mono">171</text>
+<text x="318" y="111" text-anchor="start" font-size="13" font-weight="400" fill="#c0d1e5">Pull requests</text>
+<text x="318" y="129" text-anchor="start" font-size="16" font-weight="650" fill="#ffd078" class="mono">6</text>
+<text x="318" y="211" text-anchor="start" font-size="13" font-weight="400" fill="#c0d1e5">Reviews</text>
+<text x="318" y="229" text-anchor="start" font-size="16" font-weight="650" fill="#ffd078" class="mono">0</text>
+<text x="215" y="273" text-anchor="middle" font-size="13" font-weight="400" fill="#c0d1e5">Issues</text>
+<text x="215" y="291" text-anchor="middle" font-size="16" font-weight="650" fill="#ffd078" class="mono">7</text>
+<text x="112" y="211" text-anchor="end" font-size="13" font-weight="400" fill="#c0d1e5">Stars earned</text>
+<text x="112" y="229" text-anchor="end" font-size="16" font-weight="650" fill="#ffd078" class="mono">0</text>
+<text x="112" y="111" text-anchor="end" font-size="13" font-weight="400" fill="#c0d1e5">Public repos</text>
+<text x="112" y="129" text-anchor="end" font-size="16" font-weight="650" fill="#ffd078" class="mono">6</text>
+<text x="215" y="313" text-anchor="middle" font-size="12" font-weight="400" fill="#a1b6cf">Public activity  ·  Logarithmic scale</text>
+</svg>
