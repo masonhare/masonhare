@@ -38,4 +38,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Refresh profile contribution graphics'
+          python3 .github/link_graphics.py "$(git rev-parse HEAD)"
+          git add -- README.md
+          git commit -m 'Point the profile at the refreshed calendar'
           git push origin HEAD:refs/heads/main
