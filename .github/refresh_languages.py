@@ -73,10 +73,37 @@ def graphql(token, query, **variables):
     return result['data']
 
 
+def accessible_repositories(token):
+    """Read the token's repository inventory independently of the activity feed."""
+    page = 1
+    while True:
+        # Construct every URL locally. Never forward authorization to a Link URL.
+        request = urllib.request.Request(
+            f'https://api.github.com/user/repos?visibility=all&sort=full_name&direction=asc&per_page=100&page={page}',
+            headers={'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json',
+                     'User-Agent': 'masonhare-language-card'})
+        with urllib.request.build_opener(NoRedirect).open(request, timeout=45) as response:
+            items = json.load(response)
+            more = 'rel="next"' in response.headers.get('Link', '')
+        if not isinstance(items, list):
+            raise ValueError('Unexpected repository list')
+        for item in items:
+            # The REST size field can lag behind a push. A genuinely empty
+            # repository has no branch commits and contributes zero lines.
+            yield {'nameWithOwner': item['full_name'], 'isPrivate': item['private'], 'isEmpty': False}
+        if not more:
+            break
+        page += 1
+
+
 def repositories(token, now, *, public_check=False):
-    """Discover new forks, owned projects, shared projects and earlier contributions."""
+    """Include accessible history, supplementing it with public contributions."""
     subject = f'viewer:user(login:"{ACCOUNT}")' if public_check else 'viewer'
     for field, options in CONNECTIONS.items():
+        if field == 'repositories' and not public_check:
+            with stage('repository list'):
+                yield from accessible_repositories(token)
+            continue
         cursor = None
         while True:
             query = f"""
@@ -92,10 +119,14 @@ def repositories(token, now, *, public_check=False):
             operation = 'repository list' if field == 'repositories' else 'recent contributions'
             with stage(operation):
                 viewer = graphql(token, query, cursor=cursor)['viewer']
-            if viewer['login'].lower() != ACCOUNT:
-                raise ValueError('Unexpected account')
-            page = viewer[field]
-            yield from page['nodes']
+                if viewer['login'].lower() != ACCOUNT:
+                    raise ScanFailure('account verification')
+                page = viewer[field]
+                # Contributions can reference hidden projects. Private access
+                # is determined only by the authenticated inventory above.
+                for item in page['nodes']:
+                    if item is not None and item['isPrivate'] is False:
+                        yield item
             if not page['pageInfo']['hasNextPage']:
                 break
             cursor = page['pageInfo']['endCursor']
@@ -119,8 +150,10 @@ def repositories(token, now, *, public_check=False):
         end = now.strftime('%Y-%m-%dT%H:%M:%SZ') if year == now.year else f'{year}-12-31T23:59:59Z'
         with stage('historical contributions'):
             data = graphql(token, query, start=start, end=end)
-        for item in data['viewer']['contributionsCollection']['commitContributionsByRepository']:
-            yield item['repository']
+            for row in data['viewer']['contributionsCollection']['commitContributionsByRepository']:
+                item = row['repository'] if row is not None else None
+                if item is not None and item['isPrivate'] is False:
+                    yield item
 
 
 def project_list(tokens, now):
@@ -129,8 +162,10 @@ def project_list(tokens, now):
         private = False
         for item in repositories(token, now):
             name = item['nameWithOwner']
-            if not REPOSITORY.fullmatch(name) or name.split('/')[1] in ('.', '..'):
-                raise ValueError('Unexpected repository identifier')
+            if not isinstance(name, str) or not REPOSITORY.fullmatch(name) or name.split('/')[1] in ('.', '..'):
+                raise ScanFailure('repository name validation')
+            if not isinstance(item['isPrivate'], bool):
+                raise ScanFailure('repository visibility check')
             if item['isEmpty']:
                 continue
             private |= item['isPrivate']

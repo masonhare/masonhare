@@ -6,8 +6,10 @@ attributes to me, what share belongs to each language?
 ## What counts
 
 - The [scanner](./refresh_languages.py) discovers repositories each time it runs.
-  It pages through accessible owned and shared projects, checks recent contributions
-  and looks up earlier projects by contribution year. It includes forks and the
+  It pages through the [authenticated repository list](https://docs.github.com/en/rest/repos/repos#list-repositories-for-the-authenticated-user)
+  for owned and shared projects. Recent contributions and yearly history add
+  public projects. A hidden entry in those feeds cannot grant access or remove
+  a repository from the authenticated list. It includes forks and the
   scripts behind this profile. It doesn't use a project allowlist.
 - It reads the history reachable from pushed branch heads. For each distinct
   author address, it checks the [GitHub account linked to the Git author](https://docs.github.com/en/graphql/reference/git#gitactor)

@@ -13,7 +13,7 @@ from xml.etree import ElementTree as ET
 
 from authorship import additions, authors, candidates, count, language
 from insights import breakdown, languages
-from refresh_languages import attributed, main, project_list, publish, scan
+from refresh_languages import accessible_repositories, attributed, main, project_list, publish, scan
 
 NOW = datetime(2026, 12, 30, 1, tzinfo=timezone.utc)
 SHA = b'a' * 40
@@ -110,21 +110,43 @@ class SourceTests(unittest.TestCase):
 
 
 class DiscoveryTests(unittest.TestCase):
+    @patch('refresh_languages.urllib.request.build_opener')
+    def test_repository_inventory_pagination_and_zero_size_new_project(self, opener):
+        def response(data, links=''):
+            result = io.BytesIO(json.dumps(data).encode())
+            result.headers = {'Link': links}
+            return result
+        client = opener.return_value.open
+        client.side_effect = [
+            response([{'full_name': 'masonhare/first', 'private': False}],
+                     '<https://untrusted.example/path>; rel="next"'),
+            response([{'full_name': 'masonhare/just-pushed', 'private': True, 'size': 0}])]
+        self.assertEqual(list(accessible_repositories('fake')),
+                         [project('masonhare/first', False), project('masonhare/just-pushed')])
+        for page, call in enumerate(client.call_args_list, 1):
+            request = call.args[0]
+            self.assertEqual(request.full_url, 'https://api.github.com/user/repos?'
+                             f'visibility=all&sort=full_name&direction=asc&per_page=100&page={page}')
+            self.assertEqual(request.get_header('Authorization'), 'Bearer fake')
+
+    @patch('refresh_languages.accessible_repositories')
     @patch('refresh_languages.graphql')
-    def test_account_paging_new_private_project_and_historical_contribution(self, api):
+    def test_account_paging_new_private_project_and_historical_contribution(self, api, inventory):
         def page(key, rows, cursor=None):
             return {'viewer': {'login': 'masonhare', 'createdAt': '2026-01-01T00:00:00Z',
                     key: {'nodes': rows, 'pageInfo': {'hasNextPage': bool(cursor), 'endCursor': cursor}}}}
+        inventory.return_value = [project('masonhare/first', False), project('masonhare/just-pushed'),
+                                  project('masonhare/empty', empty=True), project('org/older')]
         api.side_effect = [
-            page('repositories', [project('masonhare/first', False)], 'next'),
-            page('repositories', [project('masonhare/just-pushed'), project('masonhare/empty', empty=True)]),
-            page('repositoriesContributedTo', [project('community/fork', False)]),
+            page('repositoriesContributedTo', [None, project('community/fork', False)], 'next'),
+            page('repositoriesContributedTo', [project('other/hidden')]),
             {'viewer': {'contributionsCollection': {'commitContributionsByRepository': [
-                {'repository': project('community/Fork', False)}, {'repository': project('org/older')}]}}},
+                {'repository': project('community/Fork', False)}, {'repository': project('org/older')},
+                None, {'repository': None}, {'repository': project('community/old', False)}]}}},
         ]
         projects = project_list(['fake'], NOW)
         self.assertEqual(set(projects), {'masonhare/first', 'masonhare/just-pushed',
-                                         'community/fork', 'org/older'})
+                                         'community/fork', 'org/older', 'community/old'})
         self.assertEqual(api.call_args_list[1].kwargs['cursor'], 'next')
         self.assertEqual(api.call_args_list[-1].kwargs['end'], '2026-12-30T01:00:00Z')
 
@@ -176,7 +198,7 @@ class DiscoveryTests(unittest.TestCase):
     def test_public_log_identifies_the_step_without_its_private_inputs(self):
         secret = 'private-owner/example-secret'
         with patch('refresh_languages.os.environ', {'LANGUAGE_READ_TOKEN': 'private-test-token'}), \
-             patch('refresh_languages.graphql', side_effect=PermissionError(secret)), \
+             patch('refresh_languages.accessible_repositories', side_effect=PermissionError(secret)), \
              patch('refresh_languages.publish') as write, redirect_stdout(io.StringIO()) as output:
             self.assertEqual(main(), 1)
             write.assert_not_called()
