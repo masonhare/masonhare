@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="430" height="328" viewBox="0 0 430 328" role="img" aria-labelledby="title desc"><title id="title">Languages</title>
-<desc id="desc">Lines added in my public and private commits. Python 49.91%, Go 20.18%, TypeScript 9.93%, JavaScript 8.89%, CSS 5.39%, EJS 1.87%, PHP 1.74%, C++ 1.02%, PowerShell 0.41%, HTML 0.34%, SQL 0.14%, NSIS 0.11%, Shell 0.03%, Batchfile 0.02%, Dockerfile 0.02%</desc>
+<desc id="desc">Lines added in my public and private commits. Python 50.70%, Go 19.86%, TypeScript 9.77%, JavaScript 8.75%, CSS 5.31%, EJS 1.85%, PHP 1.71%, C++ 1.00%, PowerShell 0.40%, HTML 0.34%, SQL 0.13%, NSIS 0.11%, Shell 0.03%, Batchfile 0.02%, Dockerfile 0.02%</desc>
 <style>
 text{font-family:'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
 .mono{font-family:Consolas,'Liberation Mono',monospace}
@@ -30,27 +30,27 @@ text{font-family:'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
 <text x="37" y="31" text-anchor="start" font-size="18" font-weight="650" fill="#edf5ff">Languages</text>
 <text x="411" y="30" text-anchor="end" font-size="11" font-weight="600" fill="#61efd0" class="mono">PUBLIC + PRIVATE</text>
 <rect x="20" y="50" width="390" height="14" rx="3" fill="#20344c" />
-<g transform="translate(20 50)"><g class="bar"><rect x="0" y="0" width="194.65" height="14" rx="2" fill="#61efd0" stroke="#0c192c" stroke-width="0.9"><title>Python 49.91%</title>
+<g transform="translate(20 50)"><g class="bar"><rect x="0" y="0" width="197.73" height="14" rx="2" fill="#61efd0" stroke="#0c192c" stroke-width="0.9"><title>Python 50.70%</title>
 </rect>
-<rect x="194.65" y="0" width="78.7" height="14" rx="2" fill="#7acaff" stroke="#0c192c" stroke-width="0.9"><title>Go 20.18%</title>
+<rect x="197.73" y="0" width="77.45" height="14" rx="2" fill="#7acaff" stroke="#0c192c" stroke-width="0.9"><title>Go 19.86%</title>
 </rect>
-<rect x="273.35" y="0" width="38.73" height="14" rx="2" fill="#ffd078" stroke="#0c192c" stroke-width="0.9"><title>TypeScript 9.93%</title>
+<rect x="275.18" y="0" width="38.1" height="14" rx="2" fill="#ffd078" stroke="#0c192c" stroke-width="0.9"><title>TypeScript 9.77%</title>
 </rect>
-<rect x="312.08" y="0" width="34.67" height="14" rx="2" fill="#ba9aff" stroke="#0c192c" stroke-width="0.9"><title>JavaScript 8.89%</title>
+<rect x="313.29" y="0" width="34.12" height="14" rx="2" fill="#ba9aff" stroke="#0c192c" stroke-width="0.9"><title>JavaScript 8.75%</title>
 </rect>
-<rect x="346.75" y="0" width="21.02" height="14" rx="2" fill="#fa8d94" stroke="#0c192c" stroke-width="0.9"><title>CSS 5.39%</title>
+<rect x="347.41" y="0" width="20.71" height="14" rx="2" fill="#fa8d94" stroke="#0c192c" stroke-width="0.9"><title>CSS 5.31%</title>
 </rect>
-<rect x="367.77" y="0" width="7.29" height="14" rx="1.82325" fill="#4da1ec" stroke="#0c192c" stroke-width="0.9"><title>EJS 1.87%</title>
+<rect x="368.12" y="0" width="7.21" height="14" rx="1.80375" fill="#4da1ec" stroke="#0c192c" stroke-width="0.9"><title>EJS 1.85%</title>
 </rect>
-<rect x="375.06" y="0" width="6.79" height="14" rx="1.6965" fill="#e596d5" stroke="#0c192c" stroke-width="0.9"><title>PHP 1.74%</title>
+<rect x="375.34" y="0" width="6.67" height="14" rx="1.66725" fill="#e596d5" stroke="#0c192c" stroke-width="0.9"><title>PHP 1.71%</title>
 </rect>
-<rect x="381.85" y="0" width="3.98" height="14" rx="0.9945" fill="#8bd899" stroke="#0c192c" stroke-width="0.663"><title>C++ 1.02%</title>
+<rect x="382.0" y="0" width="3.9" height="14" rx="0.975" fill="#8bd899" stroke="#0c192c" stroke-width="0.65"><title>C++ 1.00%</title>
 </rect>
-<rect x="385.83" y="0" width="1.6" height="14" rx="0.39975" fill="#faab73" stroke="#0c192c" stroke-width="0.2665"><title>PowerShell 0.41%</title>
+<rect x="385.9" y="0" width="1.56" height="14" rx="0.39" fill="#faab73" stroke="#0c192c" stroke-width="0.26"><title>PowerShell 0.40%</title>
 </rect>
-<rect x="387.43" y="0" width="1.33" height="14" rx="0.3315" fill="#b5bfff" stroke="#0c192c" stroke-width="0.221"><title>HTML 0.34%</title>
+<rect x="387.46" y="0" width="1.33" height="14" rx="0.3315" fill="#b5bfff" stroke="#0c192c" stroke-width="0.221"><title>HTML 0.34%</title>
 </rect>
-<rect x="388.75" y="0" width="0.55" height="14" rx="0.1365" fill="#64d3ee" stroke="#0c192c" stroke-width="0.09100000000000001"><title>SQL 0.14%</title>
+<rect x="388.79" y="0" width="0.51" height="14" rx="0.12675" fill="#64d3ee" stroke="#0c192c" stroke-width="0.0845"><title>SQL 0.13%</title>
 </rect>
 <rect x="389.3" y="0" width="0.43" height="14" rx="0.10725" fill="#ecaaee" stroke="#0c192c" stroke-width="0.0715"><title>NSIS 0.11%</title>
 </rect>
@@ -63,60 +63,60 @@ text{font-family:'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
 </g>
 </g>
 <path d="M215 83V281" stroke="#2a4059" />
-<g><title>Python 49.91%</title>
+<g><title>Python 50.70%</title>
 <rect x="20" y="84" width="9" height="9" rx="3" fill="#61efd0" />
 <text x="36" y="93" text-anchor="start" font-size="14" font-weight="500" fill="#edf5ff">Python</text>
-<text x="199" y="93" text-anchor="end" font-size="13" font-weight="600" fill="#61efd0" class="mono">49.91%</text>
+<text x="199" y="93" text-anchor="end" font-size="13" font-weight="600" fill="#61efd0" class="mono">50.70%</text>
 </g>
-<g><title>Go 20.18%</title>
+<g><title>Go 19.86%</title>
 <rect x="20" y="110" width="9" height="9" rx="3" fill="#7acaff" />
 <text x="36" y="119" text-anchor="start" font-size="14" font-weight="500" fill="#edf5ff">Go</text>
-<text x="199" y="119" text-anchor="end" font-size="13" font-weight="600" fill="#7acaff" class="mono">20.18%</text>
+<text x="199" y="119" text-anchor="end" font-size="13" font-weight="600" fill="#7acaff" class="mono">19.86%</text>
 </g>
-<g><title>TypeScript 9.93%</title>
+<g><title>TypeScript 9.77%</title>
 <rect x="20" y="136" width="9" height="9" rx="3" fill="#ffd078" />
 <text x="36" y="145" text-anchor="start" font-size="14" font-weight="500" fill="#edf5ff">TypeScript</text>
-<text x="199" y="145" text-anchor="end" font-size="13" font-weight="600" fill="#ffd078" class="mono">9.93%</text>
+<text x="199" y="145" text-anchor="end" font-size="13" font-weight="600" fill="#ffd078" class="mono">9.77%</text>
 </g>
-<g><title>JavaScript 8.89%</title>
+<g><title>JavaScript 8.75%</title>
 <rect x="20" y="162" width="9" height="9" rx="3" fill="#ba9aff" />
 <text x="36" y="171" text-anchor="start" font-size="14" font-weight="500" fill="#edf5ff">JavaScript</text>
-<text x="199" y="171" text-anchor="end" font-size="13" font-weight="600" fill="#ba9aff" class="mono">8.89%</text>
+<text x="199" y="171" text-anchor="end" font-size="13" font-weight="600" fill="#ba9aff" class="mono">8.75%</text>
 </g>
-<g><title>CSS 5.39%</title>
+<g><title>CSS 5.31%</title>
 <rect x="20" y="188" width="9" height="9" rx="3" fill="#fa8d94" />
 <text x="36" y="197" text-anchor="start" font-size="14" font-weight="500" fill="#edf5ff">CSS</text>
-<text x="199" y="197" text-anchor="end" font-size="13" font-weight="600" fill="#fa8d94" class="mono">5.39%</text>
+<text x="199" y="197" text-anchor="end" font-size="13" font-weight="600" fill="#fa8d94" class="mono">5.31%</text>
 </g>
-<g><title>EJS 1.87%</title>
+<g><title>EJS 1.85%</title>
 <rect x="20" y="214" width="9" height="9" rx="3" fill="#4da1ec" />
 <text x="36" y="223" text-anchor="start" font-size="14" font-weight="500" fill="#edf5ff">EJS</text>
-<text x="199" y="223" text-anchor="end" font-size="13" font-weight="600" fill="#4da1ec" class="mono">1.87%</text>
+<text x="199" y="223" text-anchor="end" font-size="13" font-weight="600" fill="#4da1ec" class="mono">1.85%</text>
 </g>
-<g><title>PHP 1.74%</title>
+<g><title>PHP 1.71%</title>
 <rect x="20" y="240" width="9" height="9" rx="3" fill="#e596d5" />
 <text x="36" y="249" text-anchor="start" font-size="14" font-weight="500" fill="#edf5ff">PHP</text>
-<text x="199" y="249" text-anchor="end" font-size="13" font-weight="600" fill="#e596d5" class="mono">1.74%</text>
+<text x="199" y="249" text-anchor="end" font-size="13" font-weight="600" fill="#e596d5" class="mono">1.71%</text>
 </g>
-<g><title>C++ 1.02%</title>
+<g><title>C++ 1.00%</title>
 <rect x="20" y="266" width="9" height="9" rx="3" fill="#8bd899" />
 <text x="36" y="275" text-anchor="start" font-size="14" font-weight="500" fill="#edf5ff">C++</text>
-<text x="199" y="275" text-anchor="end" font-size="13" font-weight="600" fill="#8bd899" class="mono">1.02%</text>
+<text x="199" y="275" text-anchor="end" font-size="13" font-weight="600" fill="#8bd899" class="mono">1.00%</text>
 </g>
-<g><title>PowerShell 0.41%</title>
+<g><title>PowerShell 0.40%</title>
 <rect x="231" y="84" width="9" height="9" rx="3" fill="#faab73" />
 <text x="247" y="93" text-anchor="start" font-size="14" font-weight="500" fill="#edf5ff">PowerShell</text>
-<text x="410" y="93" text-anchor="end" font-size="13" font-weight="600" fill="#faab73" class="mono">0.41%</text>
+<text x="410" y="93" text-anchor="end" font-size="13" font-weight="600" fill="#faab73" class="mono">0.40%</text>
 </g>
 <g><title>HTML 0.34%</title>
 <rect x="231" y="110" width="9" height="9" rx="3" fill="#b5bfff" />
 <text x="247" y="119" text-anchor="start" font-size="14" font-weight="500" fill="#edf5ff">HTML</text>
 <text x="410" y="119" text-anchor="end" font-size="13" font-weight="600" fill="#b5bfff" class="mono">0.34%</text>
 </g>
-<g><title>SQL 0.14%</title>
+<g><title>SQL 0.13%</title>
 <rect x="231" y="136" width="9" height="9" rx="3" fill="#64d3ee" />
 <text x="247" y="145" text-anchor="start" font-size="14" font-weight="500" fill="#edf5ff">SQL</text>
-<text x="410" y="145" text-anchor="end" font-size="13" font-weight="600" fill="#64d3ee" class="mono">0.14%</text>
+<text x="410" y="145" text-anchor="end" font-size="13" font-weight="600" fill="#64d3ee" class="mono">0.13%</text>
 </g>
 <g><title>NSIS 0.11%</title>
 <rect x="231" y="162" width="9" height="9" rx="3" fill="#ecaaee" />
