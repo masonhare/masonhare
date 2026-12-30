@@ -54,6 +54,8 @@ read-only tokens for the same user can go on separate lines in the secret.
 
 If the secret is missing, the workflow keeps the last dated card. A failed
 scan also preserves the card and flags the run after the other graphics refresh.
+The error reports the failed operation and a general category. API responses
+and Git errors stay out of public logs because they can contain private paths.
 The date is in Pacific time. An expired token must be renewed. The scanner can
 only see repositories GitHub returns for its permissions.
 

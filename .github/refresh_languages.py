@@ -2,10 +2,13 @@
 import json
 import os
 import re
+import subprocess
 import sys
 import tempfile
+import urllib.error
 import urllib.request
 from collections import Counter
+from contextlib import contextmanager
 from datetime import date, datetime, timezone
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -27,6 +30,34 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         raise ValueError('Unexpected API redirect')
 
 
+class ScanFailure(ValueError):
+    """Contains only a fixed operation and a non-sensitive failure category."""
+
+
+@contextmanager
+def stage(operation):
+    # Never surface exception text, command arguments, URLs or API payloads.
+    try:
+        yield
+    except ScanFailure:
+        raise
+    except Exception as exc:
+        if isinstance(exc, urllib.error.HTTPError):
+            category = {401: 'authentication rejected', 403: 'access or rate limit',
+                        404: 'resource unavailable', 429: 'rate limit'}.get(exc.code, 'HTTP error')
+        elif isinstance(exc, PermissionError):
+            category = 'access denied'
+        elif isinstance(exc, (TimeoutError, subprocess.TimeoutExpired)):
+            category = 'timeout'
+        elif isinstance(exc, subprocess.CalledProcessError):
+            category = 'Git command failed'
+        elif isinstance(exc, LookupError):
+            category = 'missing data'
+        else:
+            category = 'incomplete result'
+        raise ScanFailure(f'{operation} ({category})') from None
+
+
 def graphql(token, query, **variables):
     request = urllib.request.Request('https://api.github.com/graphql',
         data=json.dumps({'query': query, 'variables': variables}).encode(),
@@ -34,7 +65,10 @@ def graphql(token, query, **variables):
                  'User-Agent': 'masonhare-language-card'})
     with urllib.request.build_opener(NoRedirect).open(request, timeout=45) as response:
         result = json.load(response)
-    if result.get('errors') or not result.get('data'):
+    errors = result.get('errors') or []
+    if any(e.get('type') == 'FORBIDDEN' for e in errors):
+        raise PermissionError('GitHub rejected a field')
+    if errors or not result.get('data'):
         raise ValueError('Incomplete GitHub response')
     return result['data']
 
@@ -55,7 +89,9 @@ def repositories(token, now, *, public_check=False):
                 }}
               }}
             }}"""
-            viewer = graphql(token, query, cursor=cursor)['viewer']
+            operation = 'repository list' if field == 'repositories' else 'recent contributions'
+            with stage(operation):
+                viewer = graphql(token, query, cursor=cursor)['viewer']
             if viewer['login'].lower() != ACCOUNT:
                 raise ValueError('Unexpected account')
             page = viewer[field]
@@ -81,7 +117,8 @@ def repositories(token, now, *, public_check=False):
     for year in range(int(viewer['createdAt'][:4]), now.year + 1):
         start = f'{year}-01-01T00:00:00Z'
         end = now.strftime('%Y-%m-%dT%H:%M:%SZ') if year == now.year else f'{year}-12-31T23:59:59Z'
-        data = graphql(token, query, start=start, end=end)
+        with stage('historical contributions'):
+            data = graphql(token, query, start=start, end=end)
         for item in data['viewer']['contributionsCollection']['commitContributionsByRepository']:
             yield item['repository']
 
@@ -99,9 +136,9 @@ def project_list(tokens, now):
             private |= item['isPrivate']
             projects.setdefault(name.lower(), (token, item['isPrivate']))
         if not private:
-            raise ValueError('No private repositories available')
+            raise ScanFailure('private repository visibility')
     if not any(name.startswith(ACCOUNT + '/') and info[1] for name, info in projects.items()):
-        raise ValueError('Personal private access unavailable')
+        raise ScanFailure('personal repository visibility')
     return projects
 
 
@@ -137,10 +174,13 @@ def attributed(token, name, entries, verified):
 
 def read_project(token, name, verified, seen):
     with tempfile.TemporaryDirectory(prefix='language-history-') as directory:
-        git(directory, 'clone', '--bare', '--quiet', '--no-tags', '--filter=blob:none',
-            '--no-recurse-submodules', 'https://github.com/' + name + '.git', '.', token=token)
-        selected = attributed(token, name, authors(directory, token), verified)
-        totals = count(directory, selected - seen, token=token, partial=True)
+        with stage('history download'):
+            git(directory, 'clone', '--bare', '--quiet', '--no-tags', '--filter=blob:none',
+                '--no-recurse-submodules', 'https://github.com/' + name + '.git', '.', token=token)
+        with stage('author matching'):
+            selected = attributed(token, name, authors(directory, token), verified)
+        with stage('source line counting'):
+            totals = count(directory, selected - seen, token=token, partial=True)
         seen.update(selected)
         return totals, bool(selected)
 
@@ -161,13 +201,15 @@ def check_public(token, now):
 def scan(tokens, now):
     seen, verified, total = set(), {}, Counter()
     coverage = set()
-    for name, (token, private) in project_list(tokens, now).items():
+    with stage('repository discovery'):
+        projects = project_list(tokens, now)
+    for name, (token, private) in projects.items():
         counts, attributed_work = read_project(token, name, verified, seen)
         if attributed_work:
             coverage.add(private)
         total.update(counts)
     if coverage != {True, False} or not total:
-        raise ValueError('Incomplete language coverage')
+        raise ScanFailure('public and private authorship coverage')
     return total
 
 
@@ -188,7 +230,11 @@ def main():
         return 0
     try:
         totals = scan(tokens, datetime.now(timezone.utc))
-        publish(totals, date.today(), Path('code.svg'))
+        with stage('chart rendering'):
+            publish(totals, date.today(), Path('code.svg'))
+    except ScanFailure as exc:
+        print(f'::error::Language refresh incomplete at {exc}. Last snapshot retained.')
+        return 1
     except Exception:
         # Exceptions from Git, HTTP and the file system can contain private
         # names, filenames or URLs. Never include them in a public Actions log.

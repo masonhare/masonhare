@@ -173,6 +173,23 @@ class DiscoveryTests(unittest.TestCase):
                 publish({'private-owner/example-secret': 1}, NOW.date(), card)
             self.assertEqual(card.read_bytes(), b'previous')
 
+    def test_public_log_identifies_the_step_without_its_private_inputs(self):
+        secret = 'private-owner/example-secret'
+        with patch('refresh_languages.os.environ', {'LANGUAGE_READ_TOKEN': 'private-test-token'}), \
+             patch('refresh_languages.graphql', side_effect=PermissionError(secret)), \
+             patch('refresh_languages.publish') as write, redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(main(), 1)
+            write.assert_not_called()
+            self.assertEqual(output.getvalue(), '::error::Language refresh incomplete at '
+                             'repository list (access denied). Last snapshot retained.\n')
+        failure = subprocess.CalledProcessError(128, ['git', 'clone', secret], stderr=secret)
+        with patch('refresh_languages.os.environ', {'LANGUAGE_READ_TOKEN': 'private-test-token'}), \
+             patch('refresh_languages.repositories', return_value=[project('masonhare/example-secret')]), \
+             patch('refresh_languages.git', side_effect=failure), redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(main(), 1)
+            self.assertEqual(output.getvalue(), '::error::Language refresh incomplete at '
+                             'history download (Git command failed). Last snapshot retained.\n')
+
 
 class ShareTests(unittest.TestCase):
     def test_line_weighting_and_rounding(self):
