@@ -18,7 +18,7 @@ jobs:
   refresh:
     if: github.repository == 'masonhare/masonhare' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -28,6 +28,24 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TZ: America/Los_Angeles
         run: python3 .github/render.py
+      - name: Verify the language scanner against this public repository
+        if: github.event_name != 'schedule'
+        id: check
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd .github
+          python3 -B -c 'import os, refresh_languages as r
+          r.check_public(os.environ.pop("GH_TOKEN"), r.datetime.now(r.timezone.utc))'
+      - name: Calculate my language shares from public and private history
+        id: languages
+        timeout-minutes: 10
+        continue-on-error: true
+        env:
+          LANGUAGE_READ_TOKEN: ${{ secrets.LANGUAGE_READ_TOKEN }}
+          TZ: America/Los_Angeles
+        run: python3 -B .github/refresh_languages.py
       - name: Publish changed graphics together
         run: |
           git add -- activity.svg atlas.svg vortex.svg streak.svg radar.svg code.svg history.svg
@@ -42,3 +60,6 @@ jobs:
           git add -- README.md
           git commit -m 'Point the profile at the refreshed calendar'
           git push origin HEAD:refs/heads/main
+      - name: Report an incomplete scan after publishing calendar updates
+        if: steps.languages.outcome == 'failure' || steps.check.outcome == 'failure'
+        run: exit 1

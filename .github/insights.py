@@ -1,4 +1,4 @@
-"""Animated public profile charts. No external fonts, scripts or private repo data."""
+"""Animated public profile charts. Language input is an aggregate only."""
 
 import math
 from collections import Counter
@@ -8,18 +8,14 @@ from xml.etree import ElementTree as ET
 from galaxy import add
 
 MINT, SKY, GOLD, WHITE, MUTED = '#61efd0', '#7acaff', '#ffd078', '#edf5ff', '#a1b6cf'
-PALETTE = (MINT, SKY, GOLD, '#ba9aff', '#fa8d94', '#4da1ec', '#e596d5', '#869ab4')
+PALETTE = (MINT, SKY, GOLD, '#ba9aff', '#fa8d94', '#4da1ec', '#e596d5', '#8bd899',
+           '#faab73', '#b5bfff', '#64d3ee', '#ecaaee', '#a8d2a5', '#a5b7c9', '#E1D095', '#869ab4')
 REPOS = """
 query($cursor:String) {
   user(login:"masonhare") {
     repositories(ownerAffiliations:[OWNER], privacy:PUBLIC, first:50, after:$cursor) {
       pageInfo { endCursor hasNextPage }
-      nodes {
-        name isFork stargazerCount
-        languages(first:100, orderBy:{field:SIZE,direction:DESC}) {
-          totalSize edges { size node {name} }
-        }
-      }
+      nodes { stargazerCount }
     }
   }
 }
@@ -36,31 +32,19 @@ def repositories(query):
         cursor = page['pageInfo']['endCursor']
 
 
-def languages(repos):
-    """Average each project's byte shares, then round to exactly 100.0%."""
-    scores = Counter()
-    projects = 0
-    for repo in repos:
-        data = repo['languages']
-        total = data['totalSize']
-        if not total or repo['isFork'] or repo['name'].lower() == 'masonhare':
-            continue
-        projects += 1
-        for edge in data['edges']:
-            scores[edge['node']['name']] += edge['size'] / total
-    if not projects:
-        return 0, []
-    rows = sorted(scores.items(), key=lambda item: (-item[1], item[0]))
-    # Combine minor languages and any bytes beyond the API's first 100 edges.
-    if len(rows) > 8 or sum(scores.values()) < projects - 1e-9:
-        rows = rows[:7]
-        rows.append(('Other', projects - sum(v for _, v in rows)))
-    shares = [value * 1000 / projects for _, value in rows]
-    units = list(map(int, shares))
-    order = sorted(range(len(rows)), key=lambda i: shares[i] - units[i], reverse=True)
-    for i in order[:1000-sum(units)]:
+def languages(counts):
+    """Each added line has equal weight. Distribute rounding errors in basis points."""
+    if not counts or any(type(n) is not int or n <= 0 for n in counts.values()):
+        raise ValueError('Expected positive line counts')
+    rows = sorted(counts.items(), key=lambda item: (-item[1], item[0]))
+    total = sum(counts.values())
+    if len(rows) > len(PALETTE):
+        rows = rows[:15] + [('Other', sum(n for _, n in rows[15:]))]
+    units = [n * 10000 // total for _, n in rows]
+    order = sorted(range(len(rows)), key=lambda i: rows[i][1] * 10000 % total, reverse=True)
+    for i in order[:10000-sum(units)]:
         units[i] += 1
-    return projects, [(name, n) for (name, _), n in zip(rows, units)]
+    return [(name, n) for (name, _), n in zip(rows, units)]
 
 
 CSS = """
@@ -154,28 +138,43 @@ def radar(history, repos):
     return svg
 
 
-def breakdown(repos):
-    count, rows = languages(repos)
-    svg = panel(430, 328, 'Languages', ', '.join(f'{n} {v/10:.1f}%' for n, v in rows) or 'No language data')
-    label(svg, 411, 30, f'{count} PUBLIC PROJECT' + ('S' if count != 1 else ''), 11, MINT, 'end', 600, True)
-    if not rows:
-        label(svg, 215, 163, 'No public language data yet', 15, WHITE, 'middle')
+def breakdown(counts, today):
+    rows = languages(counts)
+    def share(n):
+        return f'{n/100:.2f}%' if n else '<0.01%'
+
+    desc = 'Lines added in my public and private commits. ' + ', '.join(
+        f'{name} {share(n)}' for name, n in rows)
+    svg = panel(430, 328, 'Languages', desc)
+    label(svg, 411, 30, 'PUBLIC + PRIVATE', 11, MINT, 'end', 600, True)
+    add(svg, 'rect', x=20, y=50, width=390, height=14, rx=3, fill='#20344c')
+    stack = add(svg, 'g', transform='translate(20 50)')
+    strip = add(stack, 'g', **{'class': 'bar'})
+    if len(rows) > 8:
+        add(svg, 'path', d='M215 83V281', stroke='#2a4059')
     x = 20
     for i, (name, value) in enumerate(rows):
         color = PALETTE[i]
-        width = 390 * value/1000
-        add(svg, 'rect', x=round(x, 2), y=52, width=round(width, 2), height=14, rx=2,
-            fill=color, stroke='#0c192c', stroke_width=1)
+        width = 390 * value/10000
+        part = add(strip, 'rect', x=round(x-20, 2), y=0, width=round(width, 2),
+                   height=14, rx=min(2, width/4), fill=color,
+                   stroke='#0c192c', stroke_width=min(.9, width/6))
+        add(part, 'title').text = f'{name} {share(value)}'
         x += width
-        y = 94 + i*27
-        add(svg, 'rect', x=20, y=y-9, width=9, height=9, rx=3, fill=color)
-        label(svg, 38, y, name, 14, WHITE, weight=500)
-        g = add(svg, 'g', transform=f'translate(168 {y-7})')
-        add(g, 'rect', width=168, height=6, rx=3, fill='#20344c')
-        add(g, 'rect', width=round(168*value/max(n for _, n in rows), 2), height=6, rx=3, fill=color,
-            style=f'animation-delay:{i*.13:.2f}s;animation-fill-mode:backwards', **{'class': 'bar'})
-        label(svg, 410, y, f'{value/10:.1f}%', 14, color, 'end', 600, True)
-    label(svg, 20, 313, 'Average byte share per project  ·  Forks excluded', 12)
+        left, right = ((20, 410) if len(rows) <= 8 else
+                       (20, 199) if i < 8 else (231, 410))
+        y = 93 + (i % 8)*26
+        row = add(svg, 'g')
+        add(row, 'title').text = f'{name} {share(value)}'
+        add(row, 'rect', x=left, y=y-9, width=9, height=9, rx=3, fill=color)
+        title = label(row, left+16, y, name, 14, WHITE, weight=500)
+        if len(name) > 14:
+            title.set('textLength', str(min(right-left-80, len(name)*7)))
+            title.set('lengthAdjust', 'spacingAndGlyphs')
+        label(row, right, y, share(value), 13, color, 'end', 600, True)
+    add(svg, 'path', d='M20 292H410', stroke='#2a4059')
+    label(svg, 20, 313, 'Share of lines added in my commits', 12)
+    label(svg, 410, 313, f'{today:%b} {today.day}, {today.year}', 12, MUTED, 'end')
     return svg
 
 
@@ -248,6 +247,6 @@ def history_chart(history, today):
 
 def insights(history, today, query):
     repos = list(repositories(query))
-    charts = {'radar': radar(history, repos), 'code': breakdown(repos),
-              'history': history_chart(history, today)}
+    # The public calendar must never replace an authenticated language snapshot.
+    charts = {'radar': radar(history, repos), 'history': history_chart(history, today)}
     return {name + '.svg': ET.tostring(chart, encoding='utf-8') + b'\n' for name, chart in charts.items()}

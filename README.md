@@ -39,7 +39,7 @@ Two of my [merged fixes](https://github.com/dreamshiftdev/dreamshift/pulls?q=is%
 
 <p align="center">
   <img src="https://cdn.jsdelivr.net/gh/masonhare/masonhare@c6cec806a0c90221687182e74d9167f3b13e01da/radar.svg" width="405" alt="Activity radar showing commits, pull requests, reviews, issues, stars earned and public repositories">
-  <img src="https://cdn.jsdelivr.net/gh/masonhare/masonhare@c6cec806a0c90221687182e74d9167f3b13e01da/code.svg" width="405" alt="Language percentages averaged across my public projects">
+  <img src="https://cdn.jsdelivr.net/gh/masonhare/masonhare@c6cec806a0c90221687182e74d9167f3b13e01da/code.svg" width="405" alt="Share of source lines I added by language across public and private GitHub projects">
 </p>
 
 ![Weekly contributions by calendar year and daily activity over the last 365 days](https://cdn.jsdelivr.net/gh/masonhare/masonhare@c6cec806a0c90221687182e74d9167f3b13e01da/history.svg)
@@ -51,9 +51,9 @@ Two of my [merged fixes](https://github.com/dreamshiftdev/dreamshift/pulls?q=is%
 - The history chart totals each year separately. The lower grid covers the last 365 days. Larger, warmer dots mean more activity.
 - The streaks count consecutive days across year boundaries. Today's streak stays active through the end of the day in Pacific time.
 - The radar uses a logarithmic scale. It combines public contribution categories with current public repository and star counts. Calendar totals also include anonymized private contributions.
-- For languages, I calculate the percentage of code bytes in each language per project, then average those percentages. Each public project has equal weight. I exclude forks, this profile and repositories without language data.
+- Languages show each language’s share of the source lines I added in public and private repositories. I count each commit once across pushed branches and forks, even when a project has several copies. Later edits can count again. I skip merges, binaries, dependencies and common generated files. The date shows the last successful scan.
 
-[View the chart generator](./.github/insights.py) · [See the latest refresh](https://github.com/masonhare/masonhare/actions/workflows/calendar.yml)
+[View the chart generator](./.github/insights.py) · [How I count code](./.github/languages.md) · [See the latest refresh](https://github.com/masonhare/masonhare/actions/workflows/calendar.yml)
 
 </details>
 

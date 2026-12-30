@@ -6,7 +6,7 @@ from unittest.mock import patch
 from xml.etree import ElementTree as ET
 
 from galaxy import CENTER, layout
-from insights import history_chart, insights, languages
+from insights import history_chart, insights
 from link_graphics import update
 from render import Calendar, Day, SERPENTS, galaxies, profile, render, route, track
 from streak import stats
@@ -56,23 +56,6 @@ class StreakTest(unittest.TestCase):
 
 
 class InsightsTest(unittest.TestCase):
-    @staticmethod
-    def project(name, sizes, fork=False):
-        return {'name': name, 'isFork': fork, 'stargazerCount': 1,
-                'languages': {'totalSize': sum(sizes.values()),
-                              'edges': [{'size': v, 'node': {'name': k}} for k, v in sizes.items()]}}
-
-    def test_languages_balance_projects_and_exclude_forks_and_profile(self):
-        repos = [self.project('one', {'Go': 10000}), self.project('two', {'C': 3, 'Go': 1}),
-                 self.project('upstream', {'Rust': 700}, True), self.project('empty', {}),
-                 self.project('masonhare', {'Python': 200})]
-        self.assertEqual(languages(repos), (2, [('Go', 625), ('C', 375)]))
-        self.assertEqual(languages(repos[2:]), (0, []))
-        _, many = languages([self.project('many', {str(i): i for i in range(1, 16)})])
-        self.assertEqual(len(many), 8)
-        self.assertEqual(many[-1][0], 'Other')
-        self.assertEqual(sum(v for _, v in many), 1000)
-
     def test_tape_across_years_including_a_54_week_leap_year(self):
         today = date(2028, 12, 29)
         old = calendar_with(2027, {date(2027, 1, 1): 9, date(2027, 12, 31): 7})
@@ -89,7 +72,7 @@ class InsightsTest(unittest.TestCase):
         def query(q, args):
             self.assertIn('privacy:PUBLIC', q)
             more = args['cursor'] is None
-            project = self.project('a' if more else 'b', {'C': 50})
+            project = {'stargazerCount': 1}
             return {'repositories': {'nodes': [project],
                     'pageInfo': {'hasNextPage': more, 'endCursor': 'page2'}}}
 
@@ -98,7 +81,7 @@ class InsightsTest(unittest.TestCase):
         images = insights([cal], date(2028, 1, 1), query)
         self.assertIn(b'Public repos 2', images['radar.svg'])
         self.assertIn(b'Stars earned 2', images['radar.svg'])
-        self.assertIn(b'C 100.0%', images['code.svg'])
+        self.assertNotIn('code.svg', images)
         for data in images.values():
             self.assertIn(b'prefers-reduced-motion', data)
             self.assertIsNone(ET.fromstring(data).find('.//{*}script'))
