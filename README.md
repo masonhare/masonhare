@@ -1,4 +1,4 @@
-[![My GitHub contribution calendar turns into a spiral galaxy · AI and Full-Stack Software Engineering · Machine Learning and Backend Systems](https://cdn.jsdelivr.net/gh/masonhare/masonhare@104c9e492458ba98088d0ea00ddf85d8ec7c2ae3/vortex.svg)](https://raw.githubusercontent.com/masonhare/masonhare/104c9e492458ba98088d0ea00ddf85d8ec7c2ae3/atlas.svg "Open the galaxy to hover or tap a day")
+[![My GitHub contribution calendar turns into a spiral galaxy · AI and Full-Stack Software Engineering · Machine Learning and Backend Systems](https://cdn.jsdelivr.net/gh/masonhare/masonhare@9f71b8ae8e45f246116faf99fad0d9161aaacd3a/vortex.svg)](https://raw.githubusercontent.com/masonhare/masonhare/9f71b8ae8e45f246116faf99fad0d9161aaacd3a/atlas.svg "Open the galaxy to hover or tap a day")
 
 <p align="center">
   <a href="https://masonhare.pages.dev/"><img src="https://cdn.jsdelivr.net/gh/masonhare/masonhare@main/portfolio.svg" alt="Portfolio" height="32"></a>&nbsp;&nbsp;
@@ -34,15 +34,15 @@ Two of my [merged fixes](https://github.com/dreamshiftdev/dreamshift/pulls?q=is%
 ## GitHub activity
 
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/masonhare/masonhare@104c9e492458ba98088d0ea00ddf85d8ec7c2ae3/streak.svg" alt="Contributions this year and all time, current streak and longest streak">
+  <img src="https://cdn.jsdelivr.net/gh/masonhare/masonhare@9f71b8ae8e45f246116faf99fad0d9161aaacd3a/streak.svg" alt="Contributions this year and all time, current streak and longest streak">
 </p>
 
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/masonhare/masonhare@104c9e492458ba98088d0ea00ddf85d8ec7c2ae3/radar.svg" width="405" alt="Activity radar showing commits, pull requests, reviews, issues, stars earned and public repositories">
-  <img src="https://cdn.jsdelivr.net/gh/masonhare/masonhare@104c9e492458ba98088d0ea00ddf85d8ec7c2ae3/code.svg" width="405" alt="Language percentages averaged across my public projects">
+  <img src="https://cdn.jsdelivr.net/gh/masonhare/masonhare@9f71b8ae8e45f246116faf99fad0d9161aaacd3a/radar.svg" width="405" alt="Activity radar showing commits, pull requests, reviews, issues, stars earned and public repositories">
+  <img src="https://cdn.jsdelivr.net/gh/masonhare/masonhare@9f71b8ae8e45f246116faf99fad0d9161aaacd3a/code.svg" width="405" alt="Language percentages averaged across my public projects">
 </p>
 
-![Weekly contributions by calendar year and daily activity over the last 365 days](https://cdn.jsdelivr.net/gh/masonhare/masonhare@104c9e492458ba98088d0ea00ddf85d8ec7c2ae3/history.svg)
+![Weekly contributions by calendar year and daily activity over the last 365 days](https://cdn.jsdelivr.net/gh/masonhare/masonhare@9f71b8ae8e45f246116faf99fad0d9161aaacd3a/history.svg)
 
 <details>
 <summary>How I calculate these charts</summary>
@@ -81,4 +81,4 @@ Two of my [merged fixes](https://github.com/dreamshiftdev/dreamshift/pulls?q=is%
 
 ### Contribution snake
 
-![Three snakes follow my GitHub contributions this calendar year](https://cdn.jsdelivr.net/gh/masonhare/masonhare@104c9e492458ba98088d0ea00ddf85d8ec7c2ae3/activity.svg)
+![Three snakes follow my GitHub contributions this calendar year](https://cdn.jsdelivr.net/gh/masonhare/masonhare@9f71b8ae8e45f246116faf99fad0d9161aaacd3a/activity.svg)
